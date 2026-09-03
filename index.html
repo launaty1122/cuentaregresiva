@@ -12,11 +12,11 @@
  --urgente:#A6473F;--pronto:#8A7434;--calma:#5E7E63}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--papel);color:var(--tinta);font:400 16px/1.5 "Nunito Sans",system-ui,sans-serif;
- max-width:780px;margin:0 auto;padding:18px 16px 70px;-webkit-text-size-adjust:100%}
+ max-width:780px;margin:0 auto;padding:14px 14px 70px;-webkit-text-size-adjust:100%}
 
 nav{display:flex;gap:4px;border-bottom:1px solid var(--linea);margin-bottom:24px}
-nav button{flex:1;border:0;background:none;font:600 14px "Nunito Sans";color:var(--suave);
- padding:11px 6px 12px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav button{flex:1;border:0;background:none;font:600 14.5px "Nunito Sans";color:var(--suave);
+ padding:13px 4px 14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
 nav button[aria-selected="true"]{color:var(--tinta);border-bottom-color:var(--tinta)}
 nav button:focus-visible{outline:2px solid var(--tinta);outline-offset:-3px}
 section[hidden]{display:none}
@@ -25,12 +25,7 @@ section[hidden]{display:none}
  gap:24px 14px;align-items:start}
 .rueda{text-align:center}
 .disco{position:relative;width:126px;height:126px;margin:0 auto 22px}
-.disco svg{transform:rotate(-90deg)}
-.disco .mid{position:absolute;inset:0}
-.disco b{position:absolute;left:0;right:0;top:50%;transform:translateY(-52%);
- text-align:center;font:500 40px/1 Fredoka;letter-spacing:-.02em}
-.disco span{position:absolute;left:0;right:0;top:calc(50% + 17px);text-align:center;
- font:600 9.5px/1 "Nunito Sans";letter-spacing:.14em;color:var(--suave)}
+.disco svg{width:100%;height:100%;display:block}
 .rueda h3{font:600 14px/1.35 "Nunito Sans";margin-bottom:5px;padding:0 4px;
  overflow-wrap:break-word;hyphens:auto;min-height:38px;
  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -39,7 +34,8 @@ section[hidden]{display:none}
  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rueda .marca{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
 
-.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+select{flex:1 1 auto;min-width:132px}
 select,input,textarea{font:400 14.5px "Nunito Sans";padding:8px 11px;border:1px solid var(--linea);
  border-radius:9px;background:var(--carta);color:var(--tinta);max-width:100%}
 select{cursor:pointer;padding-right:26px}
@@ -62,8 +58,8 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--calma);outline-o
 .item.edit{display:block;padding:15px}
 .item.edit .man{max-width:none;margin-top:0}
 .acc{display:flex;flex-direction:column;gap:1px}
-.ic{border:0;background:none;color:var(--suave);cursor:pointer;font-size:15px;
- line-height:1;padding:3px 5px;border-radius:6px}
+.ic{border:0;background:none;color:var(--suave);cursor:pointer;font-size:17px;
+ line-height:1;padding:7px 9px;border-radius:8px}
 .ic:hover{background:var(--papel);color:var(--tinta)}
 .ic:focus-visible{outline:2px solid var(--tinta);outline-offset:1px}
 .gf{display:flex;align-items:center;gap:11px;background:var(--carta);border:1px solid var(--linea);
@@ -111,8 +107,7 @@ details summary::before{content:"+ ";font:500 16px Fredoka}
 .tf .tc{font-size:12.5px;color:var(--suave)}
 .ayuda{font-size:13px;color:var(--suave);margin-bottom:13px;line-height:1.5}
 @media(max-width:430px){.rejilla{grid-template-columns:1fr 1fr;gap:26px 10px}
- .disco{width:104px;height:104px;margin-bottom:18px}.disco b{font-size:32px}
- .disco span{top:calc(50% + 14px)}.rueda h3{font-size:13px}}
+ .disco{width:104px;height:104px;margin-bottom:18px} .disco span{top:calc(50% + 14px)}.rueda h3{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .velo{position:fixed;inset:0;background:rgba(27,42,32,.42);display:flex;
  align-items:center;justify-content:center;padding:22px;z-index:50}
@@ -259,11 +254,17 @@ function ruedas(){
    ? '<p class="nada">Nada en ese rango. Probá ampliarlo arriba.</p>'
    : v.map(i=>{const n=dd(i.f), col=inf(i.t).c, C=2*Math.PI*52,
        tope=Math.min(lim,60), p=Math.max(.03,Math.min(1,1-n/tope));
-     return `<div class="rueda"><div class="disco"><svg width="126" height="126" viewBox="0 0 118 118" aria-hidden="true">
+     return `<div class="rueda"><div class="disco">
+       <svg viewBox="0 0 118 118" role="img" aria-label="${E(i.n)}: faltan ${n} días">
        <circle cx="59" cy="59" r="52" fill="none" stroke="var(--linea)" stroke-width="7"/>
        <circle cx="59" cy="59" r="52" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round"
-        stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/></svg>
-       <div class="mid"><b style="color:${col}">${n}</b><span>${n===1?"DÍA":"DÍAS"}</span></div></div>
+        stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 59 59)"/>
+       <text x="59" y="59" text-anchor="middle" dominant-baseline="central"
+        fill="${col}" font-family="Fredoka,sans-serif" font-size="38" font-weight="500">${n}</text>
+       <text x="59" y="82" text-anchor="middle" dominant-baseline="central"
+        fill="var(--suave)" font-family="Nunito Sans,sans-serif" font-size="10"
+        font-weight="600" letter-spacing="1.2">${n===1?"DÍA":"DÍAS"}</text>
+       </svg></div>
        <h3>${E(i.n)}</h3><p>${E(i.g)} · ${inf(i.t).e} · ${fx(i.f)}</p></div>`
    }).join("");
 }
