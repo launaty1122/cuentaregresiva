@@ -24,11 +24,12 @@ section[hidden]{display:none}
 .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));
  gap:24px 14px;align-items:start}
 .rueda{text-align:center}
-.disco{position:relative;width:126px;height:126px;margin:0 auto 14px}
+.disco{position:relative;width:126px;height:126px;margin:0 auto 22px}
 .disco svg{transform:rotate(-90deg)}
-.disco .mid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.disco b{font:500 40px/1 Fredoka;letter-spacing:-.02em;display:block}
-.disco span{position:absolute;left:0;right:0;top:calc(50% + 15px);text-align:center;
+.disco .mid{position:absolute;inset:0}
+.disco b{position:absolute;left:0;right:0;top:50%;transform:translateY(-52%);
+ text-align:center;font:500 40px/1 Fredoka;letter-spacing:-.02em}
+.disco span{position:absolute;left:0;right:0;top:calc(50% + 17px);text-align:center;
  font:600 9.5px/1 "Nunito Sans";letter-spacing:.14em;color:var(--suave)}
 .rueda h3{font:600 14px/1.35 "Nunito Sans";margin-bottom:5px;padding:0 4px;
  overflow-wrap:break-word;hyphens:auto;min-height:38px;
@@ -110,8 +111,8 @@ details summary::before{content:"+ ";font:500 16px Fredoka}
 .tf .tc{font-size:12.5px;color:var(--suave)}
 .ayuda{font-size:13px;color:var(--suave);margin-bottom:13px;line-height:1.5}
 @media(max-width:430px){.rejilla{grid-template-columns:1fr 1fr;gap:26px 10px}
- .disco{width:104px;height:104px}.disco b{font-size:32px}
- .disco span{top:calc(50% + 13px)}.rueda h3{font-size:13px}}
+ .disco{width:104px;height:104px;margin-bottom:18px}.disco b{font-size:32px}
+ .disco span{top:calc(50% + 14px)}.rueda h3{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .velo{position:fixed;inset:0;background:rgba(27,42,32,.42);display:flex;
  align-items:center;justify-content:center;padding:22px;z-index:50}
