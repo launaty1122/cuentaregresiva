@@ -166,7 +166,7 @@ function carreraUI(){
 /* ───────── Panel y subsecciones ─────────
    El panel muestra lo general; cada tarjeta de "Explorar" abre una subsección dentro de la misma pestaña.
    El botón atrás del celular vuelve al panel. */
-const SUBS = ["matricular","llaves","mapa","arbol","electivas","periodos"];
+const SUBS = ["matricular","llaves","mapa","arbol","electivas","periodos","guia"];
 function subCarrera(id,empujar=true){
   $("carreraInicio").hidden=!!id;
   SUBS.forEach(k=>$("sv-"+k).hidden=k!==id);
@@ -184,9 +184,11 @@ function atajosUI(){
     ["mapa","mapa","Mapa de la matriz",`${ap} de ${OBLIG.length} aprobadas`,"#06FFA5","#0034FF"],
     ["arbol","arbol","Árbol de requisitos","Qué abre cada materia","#00FFFF","#8338EC"],
     ["electivas","capas","Electivas",`${c.el} de ${TOT_EL} cr · y de otras carreras`,"#FF0080","#8338EC"],
-    ["periodos","reloj","Periodos",cerrados?`${cerrados} semestre${cerrados===1?"":"s"} cerrado${cerrados===1?"":"s"}`:"Ninguno cerrado aún","#0034FF","#00FFFF"]];
-  $("atajos").innerHTML=T.map(([id,ic,t,d,c1,c2])=>`<button class="card atajo" data-sub="${id}" style="--c:${c1};--c2:${c2}">
-    <span class="ic-vidrio">${ico(ic)}</span><span class="t">${t}</span><span class="d">${E(d)}</span><span class="flecha">${ico("chev")}</span></button>`).join("");
+    ["periodos","reloj","Periodos",cerrados?`${cerrados} semestre${cerrados===1?"":"s"} cerrado${cerrados===1?"":"s"}`:"Ninguno cerrado aún","#0034FF","#00FFFF"],
+    // de consulta ocasional: va al final, a lo ancho y más baja
+    ["guia","libro","Requisitos y opciones","Tipos de requisito, Turma-E, suficiencia, quiebre…","#8338EC","#FF0080","ancho"]];
+  $("atajos").innerHTML=T.map(([id,ic,t,d,c1,c2,cl=""])=>`<button class="card atajo ${cl}" data-sub="${id}" style="--c:${c1};--c2:${c2}">
+    <span class="ic-vidrio">${ico(ic)}</span><span class="txt"><span class="t">${t}</span><span class="d">${E(d)}</span></span><span class="flecha">${ico("chev")}</span></button>`).join("");
   document.querySelectorAll("[data-volver]").forEach(b=>b.innerHTML=ico("atras"));
 }
 function textoModulos(){
@@ -476,7 +478,8 @@ function abrir(cod){
       <p style="font-size:14.5px;color:var(--suave)">${lib.length?`Se te abren <b style="color:var(--tinta)">${lib.length}</b>: ${lib.map(x=>E(x.nombre)).join(" · ")}`:"No te abre nada nuevo por sí sola: a lo que sigue le faltan otros requisitos."}</p>`})():""}
     ${e==="bloqueada"||intentos(cod).some(h=>h.est==="R")?`<p class="sub">Otros caminos</p>
       <div class="caminos">${caminos(m).map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join("")}</div>
-      <p class="ayuda" style="margin-top:10px;font-size:13px">Según el reglamento de graduación de la UFLA (Res. CEPE 98/2026) y las normas de la PRG. Confirma plazos con la coordinación.</p>`:""}
+      <p class="ayuda" style="margin-top:10px;font-size:13px">Según el reglamento de graduación de la UFLA (Res. CEPE 98/2026) y las normas de la PRG. Confirma plazos con la coordinación.</p>
+      <button class="btn fant" data-sub="guia" style="margin-top:4px">Ver todas las opciones ${ico("chev",'style="width:15px;height:15px"')}</button>`:""}
     <p class="sub">Tus intentos</p>
     <div class="lista-m">${ints.length?ints.map(h=>`<div class="tf" data-i="${h.i}">
         <span class="tn" style="font-weight:500">${E(h.sem)}</span>
@@ -493,7 +496,10 @@ function abrir(cod){
 
 document.addEventListener("click",async e=>{
   const ch=e.target.closest("[data-mat]"); if(ch){abrir(ch.dataset.mat);return}
-  const sb=e.target.closest("[data-sub]"); if(sb){subCarrera(sb.dataset.sub);return}
+  const sb=e.target.closest("[data-sub]"); if(sb){
+    // desde la hoja de una materia (que puede abrirse en otra pestaña): cerrarla y pasar a Carrera
+    const dl=sb.closest("dialog"); if(dl){dl.close(); if($("p5").hidden) irA("t5",false)}
+    subCarrera(sb.dataset.sub);return}
   if(e.target.closest("[data-volver]")){history.state&&history.state.sub?history.back():subCarrera(null,false);return}
   if(e.target.closest("#bModulos")){const ds=[...document.querySelectorAll("#mapa .mod:not([hidden])")], abrirT=!ds.every(d=>d.open);
     ds.forEach(d=>d.open=abrirT); textoModulos(); return}

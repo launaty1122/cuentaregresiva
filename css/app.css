@@ -231,6 +231,11 @@ details[open] summary::before{content:"– "}
 .atajo .d{font-size:13px;line-height:1.35;color:var(--suave)}
 .atajo .flecha{position:absolute;top:18px;right:14px;color:var(--suave)}
 .atajo .flecha .ico{width:18px;height:18px}
+.atajo .txt{display:flex;flex-direction:column;gap:4px}
+/* tarjeta de consulta: a lo ancho, en una línea y más baja que las demás */
+.atajo.ancho{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:0;padding:14px 16px}
+.atajo.ancho .t{margin-top:0}
+.atajo.ancho .flecha{position:static;margin-left:auto;flex:none}
 /* ícono de vidrio: degradado del color de la tarjeta, brillo arriba y halo */
 .ic-vidrio{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:#fff;
   background:linear-gradient(145deg,var(--c),var(--c2));
@@ -294,6 +299,11 @@ details[open] summary::before{content:"– "}
 .caminos div{background:var(--fondo2);border:1px solid var(--borde);border-radius:var(--r-md);padding:12px 14px}
 .caminos b{font:700 14.5px var(--sans)}
 .caminos p{font-size:14px;color:var(--suave);margin-top:3px;line-height:1.45}
+.caminos .pill{display:inline-block;vertical-align:2px;margin-left:6px;padding:2px 8px;border-radius:99px;
+  font:600 11px var(--sans);letter-spacing:.02em;color:var(--cian);background:color-mix(in srgb,var(--cian) 14%,transparent)}
+.caminos .no{border-color:color-mix(in srgb,var(--rosa) 35%,var(--borde))}
+.caminos .no .pill{color:var(--rosa);background:color-mix(in srgb,var(--rosa) 14%,transparent)}
+#sv-guia h2{margin-top:26px}
 
 /* ───────── Hoja inferior ───────── */
 dialog.hoja{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:560px;max-height:88dvh;overflow:auto;

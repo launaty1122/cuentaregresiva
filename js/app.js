@@ -22,7 +22,8 @@ const ICO = {
   mapa:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
   arbol:'<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.5 6H11a3 3 0 0 1 3 3v0a3 3 0 0 0 1.5 2.6M8.5 18H11a3 3 0 0 0 3-3v0a3 3 0 0 1 1.5-2.6"/>',
   capas:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
-  reloj:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'
+  reloj:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+  libro:'<path d="M5 19V5.5A1.5 1.5 0 0 1 6.5 4H19v13H6.5A1.5 1.5 0 0 0 5 18.5 1.5 1.5 0 0 0 6.5 20H19"/><path d="M9 8h6"/>'
 };
 const ico = (k, extra='') => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ${extra}>${ICO[k]}</svg>`;
 
