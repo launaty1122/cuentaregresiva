@@ -1,0 +1,1872 @@
+{
+ "fuente": "https://sig.ufla.br/modulos/publico/matrizes_curriculares/index.php?cod_matriz_curricular=336&op=abrir",
+ "curso": "G022",
+ "matriz": "2023/01",
+ "cargas_horarias": {
+  "obligatorias": 2890,
+  "electivas": 340,
+  "estagio": 180,
+  "complementarias": 84,
+  "extension": 390
+ },
+ "materias": [
+  {
+   "cod": "GAM120",
+   "nombre": "Ciências do Ambiente para Engenharias",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 7811,
+   "modulo": 1
+  },
+  {
+   "cod": "GAT102",
+   "nombre": "Introdução à Engenharia de Controle e Automação",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 2606,
+   "modulo": 1
+  },
+  {
+   "cod": "GAT143",
+   "nombre": "Mentoria em Engenharia de Controle e Automação I",
+   "creditos": 1,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 8798,
+   "modulo": 1
+  },
+  {
+   "cod": "GAT145",
+   "nombre": "Metodologia Científica e Tecnológica",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 9231,
+   "modulo": 1
+  },
+  {
+   "cod": "GFI125",
+   "nombre": "Física A",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 5039,
+   "modulo": 1
+  },
+  {
+   "cod": "GFI126",
+   "nombre": "Laboratório de Física A",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 5040,
+   "modulo": 1
+  },
+  {
+   "cod": "GMM102",
+   "nombre": "Geometria Analítica e Álgebra Linear",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 8028,
+   "modulo": 1
+  },
+  {
+   "cod": "GMM104",
+   "nombre": "Cálculo I",
+   "creditos": 6,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 8030,
+   "modulo": 1
+  },
+  {
+   "cod": "GQI101",
+   "nombre": "Química Geral",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 2687,
+   "modulo": 1
+  },
+  {
+   "cod": "GAC124",
+   "nombre": "Introdução aos Algoritmos",
+   "creditos": 6,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 8791,
+   "modulo": 2
+  },
+  {
+   "cod": "GEA106",
+   "nombre": "Mecânica Geral",
+   "creditos": 3,
+   "pct_min": null,
+   "fuerte": [
+    "GFI125",
+    "GMM102"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 2558,
+   "modulo": 2
+  },
+  {
+   "cod": "GFI127",
+   "nombre": "Física B",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GFI125"
+   ],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 5041,
+   "modulo": 2
+  },
+  {
+   "cod": "GFI128",
+   "nombre": "Laboratório de Física B",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GFI126"
+   ],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 5042,
+   "modulo": 2
+  },
+  {
+   "cod": "GFI130",
+   "nombre": "Projeto de Física Experimental I",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GFI126"
+   ],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 5043,
+   "modulo": 2
+  },
+  {
+   "cod": "GMM106",
+   "nombre": "Cálculo II",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GMM102",
+    "GMM104"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 8032,
+   "modulo": 2
+  },
+  {
+   "cod": "GQI161",
+   "nombre": "Química Experimental",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [
+    "GQI101"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 3611,
+   "modulo": 2
+  },
+  {
+   "cod": "GAC111",
+   "nombre": "Técnicas de Programação Aplicada à Engenharia",
+   "creditos": 6,
+   "pct_min": null,
+   "fuerte": [
+    "GAC124"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 7781,
+   "modulo": 3
+  },
+  {
+   "cod": "GAT105",
+   "nombre": "Mecânica de Sistemas Dinâmicos",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GEA106",
+    "GAC124"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 2655,
+   "modulo": 3
+  },
+  {
+   "cod": "GFI129",
+   "nombre": "Física C",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GFI127"
+   ],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 5036,
+   "modulo": 3
+  },
+  {
+   "cod": "GFI146",
+   "nombre": "Laboratório de Física C",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GFI128"
+   ],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 7008,
+   "modulo": 3
+  },
+  {
+   "cod": "GMM108",
+   "nombre": "Cálculo III",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GMM106"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 8034,
+   "modulo": 3
+  },
+  {
+   "cod": "GMM111",
+   "nombre": "Cálculo Numérico",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GMM106"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 8037,
+   "modulo": 3
+  },
+  {
+   "cod": "GMM156",
+   "nombre": "Equações Diferenciais",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GMM106"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 9007,
+   "modulo": 3
+  },
+  {
+   "cod": "GAT101",
+   "nombre": "Introdução Aos Circuitos Elétricos",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GFI129"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 2565,
+   "modulo": 4
+  },
+  {
+   "cod": "GAT106",
+   "nombre": "Sinais e Sistemas",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GMM156"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 2656,
+   "modulo": 4
+  },
+  {
+   "cod": "GCC199",
+   "nombre": "Eletrônica I",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [
+    "GAT101"
+   ],
+   "tipo": "obligatoria",
+   "ementa": 3869,
+   "modulo": 4
+  },
+  {
+   "cod": "GEA113",
+   "nombre": "Tecnologia de Materiais I",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [
+    "GQI161"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 2572,
+   "modulo": 4
+  },
+  {
+   "cod": "GES101",
+   "nombre": "Estatística",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GMM104"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 6364,
+   "modulo": 4
+  },
+  {
+   "cod": "GFI117",
+   "nombre": "Mecânica dos Fluidos",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GFI127"
+   ],
+   "minimo": [],
+   "correq": [
+    "GMM156"
+   ],
+   "tipo": "obligatoria",
+   "ementa": 5030,
+   "modulo": 4
+  },
+  {
+   "cod": "GFI131",
+   "nombre": "Física D",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GFI129"
+   ],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 5044,
+   "modulo": 4
+  },
+  {
+   "cod": "GFI147",
+   "nombre": "Laboratório de Física D",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GFI146"
+   ],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 7009,
+   "modulo": 4
+  },
+  {
+   "cod": "GAT119",
+   "nombre": "Conversão de Energia Elétrica",
+   "creditos": 3,
+   "pct_min": null,
+   "fuerte": [
+    "GAT101"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 4390,
+   "modulo": 5
+  },
+  {
+   "cod": "GAT121",
+   "nombre": "Instrumentação",
+   "creditos": 3,
+   "pct_min": null,
+   "fuerte": [
+    "GCC199"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 4877,
+   "modulo": 5
+  },
+  {
+   "cod": "GAT126",
+   "nombre": "Modelagem de Sistemas Dinâmicos",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GAT106"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 5960,
+   "modulo": 5
+  },
+  {
+   "cod": "GAT127",
+   "nombre": "Laboratório de Sistemas Dinâmicos",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [
+    "GAT126"
+   ],
+   "tipo": "obligatoria",
+   "ementa": 5961,
+   "modulo": 5
+  },
+  {
+   "cod": "GAT144",
+   "nombre": "Mentoria em Engenharia de Controle e Automação II",
+   "creditos": 1,
+   "pct_min": 40,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 8799,
+   "modulo": 5
+  },
+  {
+   "cod": "GCC200",
+   "nombre": "Eletrônica II",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GAT106",
+    "GCC199"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 3870,
+   "modulo": 5
+  },
+  {
+   "cod": "GCC260",
+   "nombre": "Laboratório de Circuitos Digitais",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [
+    "GCC261"
+   ],
+   "tipo": "obligatoria",
+   "ementa": 8777,
+   "modulo": 5
+  },
+  {
+   "cod": "GCC261",
+   "nombre": "Introdução aos Circuitos Digitais",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GCC199"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 8778,
+   "modulo": 5
+  },
+  {
+   "cod": "GEA173",
+   "nombre": "Desenho Técnico para Engenharias",
+   "creditos": 3,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 7294,
+   "modulo": 5
+  },
+  {
+   "cod": "GAT107",
+   "nombre": "Eletrônica Industrial",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GAT119",
+    "GCC199"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 2662,
+   "modulo": 6
+  },
+  {
+   "cod": "GAT123",
+   "nombre": "Controle de Sistemas Dinâmicos",
+   "creditos": 6,
+   "pct_min": null,
+   "fuerte": [
+    "GAT126"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 4879,
+   "modulo": 6
+  },
+  {
+   "cod": "GAT140",
+   "nombre": "Introdução aos Processos de Fabricação Mecânica",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [
+    "GEA113",
+    "GEA173"
+   ],
+   "minimo": [
+    "GAT105"
+   ],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 7550,
+   "modulo": 6
+  },
+  {
+   "cod": "GAT141",
+   "nombre": "Informática Industrial",
+   "creditos": 6,
+   "pct_min": null,
+   "fuerte": [
+    "GAT121",
+    "GCC261"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 7551,
+   "modulo": 6
+  },
+  {
+   "cod": "GCA112",
+   "nombre": "Transferência de Calor e Massa",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GFI117"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 2035,
+   "modulo": 6
+  },
+  {
+   "cod": "GCC117",
+   "nombre": "Arquitetura de Computadores I",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GCC261"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 2135,
+   "modulo": 6
+  },
+  {
+   "cod": "GAE337",
+   "nombre": "Fundamentos de Microeconomia",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 8979,
+   "modulo": 7
+  },
+  {
+   "cod": "GAT108",
+   "nombre": "Automação Avançada",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GAT141",
+    "GAC111"
+   ],
+   "minimo": [],
+   "correq": [
+    "GCC125"
+   ],
+   "tipo": "obligatoria",
+   "ementa": 2663,
+   "modulo": 7
+  },
+  {
+   "cod": "GAT109",
+   "nombre": "Robótica",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GAT121"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 2664,
+   "modulo": 7
+  },
+  {
+   "cod": "GAT124",
+   "nombre": "Controle Digital",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GAT123",
+    "GCC261"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 4880,
+   "modulo": 7
+  },
+  {
+   "cod": "GAT135",
+   "nombre": "Introdução Aos Sistemas Embarcados e Microcontroladores",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GCC261"
+   ],
+   "minimo": [],
+   "correq": [
+    "GCC117"
+   ],
+   "tipo": "obligatoria",
+   "ementa": 2169,
+   "modulo": 7
+  },
+  {
+   "cod": "GCC125",
+   "nombre": "Redes de Computadores",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GCC117"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 2143,
+   "modulo": 7
+  },
+  {
+   "cod": "GEA168",
+   "nombre": "Segurança do Trabalho",
+   "creditos": 3,
+   "pct_min": 50,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 7320,
+   "modulo": 7
+  },
+  {
+   "cod": "GAE126",
+   "nombre": "Economia Industrial",
+   "creditos": 3,
+   "pct_min": null,
+   "fuerte": [
+    "GAE337"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 1852,
+   "modulo": 8
+  },
+  {
+   "cod": "GAT125",
+   "nombre": "Laboratório Integrador",
+   "creditos": 3,
+   "pct_min": null,
+   "fuerte": [
+    "GAT123"
+   ],
+   "minimo": [],
+   "correq": [
+    "GAT124"
+   ],
+   "tipo": "obligatoria",
+   "ementa": 4882,
+   "modulo": 8
+  },
+  {
+   "cod": "GAT139",
+   "nombre": "Sistemas Integrados de Manufatura e Técnicas de Otimização",
+   "creditos": 3,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [
+    "GAT140"
+   ],
+   "tipo": "obligatoria",
+   "ementa": 7549,
+   "modulo": 8
+  },
+  {
+   "cod": "GAT142",
+   "nombre": "Projeto do Trabalho de Conclusão do Curso",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [
+    "GAT107",
+    "GAT109",
+    "GCC200",
+    "GAT123"
+   ],
+   "tipo": "obligatoria",
+   "ementa": 7559,
+   "modulo": 8
+  },
+  {
+   "cod": "GCH104",
+   "nombre": "Sociologia",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 2205,
+   "modulo": 8
+  },
+  {
+   "cod": "GGA108",
+   "nombre": "Organizações, Sistemas e Métodos",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 1831,
+   "modulo": 8
+  },
+  {
+   "cod": "GGA113",
+   "nombre": "Gestão de Qualidade",
+   "creditos": 3,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "obligatoria",
+   "ementa": 1872,
+   "modulo": 8
+  },
+  {
+   "cod": "TAT2203",
+   "nombre": "Trabalho de Conclusão de Curso",
+   "creditos": 0,
+   "pct_min": 80,
+   "fuerte": [
+    "GAT142"
+   ],
+   "minimo": [],
+   "correq": [
+    "GAT125",
+    "GAT139"
+   ],
+   "tipo": "obligatoria",
+   "ementa": 7560,
+   "modulo": 9
+  },
+  {
+   "cod": "EAT2284",
+   "nombre": "Estágio Obrigatório",
+   "creditos": 0,
+   "pct_min": 80,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [
+    "TAT2203"
+   ],
+   "tipo": "obligatoria",
+   "ementa": 9191,
+   "modulo": 10
+  },
+  {
+   "cod": "GAT110",
+   "nombre": "Processamento de Sinais",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 2665,
+   "subgrupo": "A"
+  },
+  {
+   "cod": "GAT111",
+   "nombre": "Controle Multivariável",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GAT123"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 2667,
+   "subgrupo": "A"
+  },
+  {
+   "cod": "GAT112",
+   "nombre": "Acionamentos Hidráulicos e Pneumáticos",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GAT121"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 3610,
+   "subgrupo": "A"
+  },
+  {
+   "cod": "GAT113",
+   "nombre": "Dimensionamento de Elementos Mecatrônicos",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GAT140"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 2668,
+   "subgrupo": "A"
+  },
+  {
+   "cod": "GAT114",
+   "nombre": "Controle Adaptativo",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GAT123"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 2670,
+   "subgrupo": "A"
+  },
+  {
+   "cod": "GAT115",
+   "nombre": "Tópicos Especiais em Controle e Automação I",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 2671,
+   "subgrupo": "A"
+  },
+  {
+   "cod": "GAT116",
+   "nombre": "Tópicos Especiais em Controle e Automação II",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 2672,
+   "subgrupo": "A"
+  },
+  {
+   "cod": "GAT117",
+   "nombre": "Reconhecimento de Padrões",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [
+    "GMM106",
+    "GAC124"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 4482,
+   "subgrupo": "A"
+  },
+  {
+   "cod": "GAT120",
+   "nombre": "Projetos de Instalações Elétricas de Baixa Tensão e de Acionamentos",
+   "creditos": 3,
+   "pct_min": null,
+   "fuerte": [
+    "GAT101"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 4391,
+   "subgrupo": "A"
+  },
+  {
+   "cod": "GAT122",
+   "nombre": "Otimização de Sistemas",
+   "creditos": 3,
+   "pct_min": null,
+   "fuerte": [
+    "GMM108"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 4878,
+   "subgrupo": "A"
+  },
+  {
+   "cod": "GAT137",
+   "nombre": "Informática Industrial Avançada",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GAT141"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 7547,
+   "subgrupo": "A"
+  },
+  {
+   "cod": "GAT138",
+   "nombre": "Projetos Básicos de Sistemas Fotovoltaicos",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [
+    "GAT101"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 7548,
+   "subgrupo": "A"
+  },
+  {
+   "cod": "GAT146",
+   "nombre": "Introdução a Robótica Industrial",
+   "creditos": 3,
+   "pct_min": null,
+   "fuerte": [
+    "GAT109"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 9329,
+   "subgrupo": "A"
+  },
+  {
+   "cod": "GCC116",
+   "nombre": "Sistemas Operacionais",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GCC117"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 2134,
+   "subgrupo": "A"
+  },
+  {
+   "cod": "GCC122",
+   "nombre": "Linguagens Formais e Autômatos",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GAC124"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 2140,
+   "subgrupo": "A"
+  },
+  {
+   "cod": "GEA167",
+   "nombre": "Tecnologia de Materiais",
+   "creditos": 3,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GQI161"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 4389,
+   "subgrupo": "A"
+  },
+  {
+   "cod": "GNE430",
+   "nombre": "Metrologia Óptica",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 6909,
+   "subgrupo": "A"
+  },
+  {
+   "cod": "LCA2221",
+   "nombre": "Concepção de Veículos Inteligentes",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GAC111"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 8277,
+   "subgrupo": "A"
+  },
+  {
+   "cod": "GAC105",
+   "nombre": "Programação Paralela e Concorrente",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GCC116"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 7775,
+   "subgrupo": "B"
+  },
+  {
+   "cod": "GAC108",
+   "nombre": "Estruturas de Dados",
+   "creditos": 6,
+   "pct_min": null,
+   "fuerte": [
+    "GAC124"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 7778,
+   "subgrupo": "B"
+  },
+  {
+   "cod": "GAC114",
+   "nombre": "Segurança Computacional",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [
+    "GCC125"
+   ],
+   "tipo": "electiva",
+   "ementa": 7784,
+   "subgrupo": "B"
+  },
+  {
+   "cod": "GAC116",
+   "nombre": "Programação WEB",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GCC125",
+    "GCC188"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 7786,
+   "subgrupo": "B"
+  },
+  {
+   "cod": "GAC120",
+   "nombre": "Realidade Virtual e Aumentada",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GAC108"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 7790,
+   "subgrupo": "B"
+  },
+  {
+   "cod": "GAC127",
+   "nombre": "Mineração de Dados",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GCC175"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 10082,
+   "subgrupo": "B"
+  },
+  {
+   "cod": "GCC123",
+   "nombre": "Arquitetura de Computadores II",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GCC117"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 2141,
+   "subgrupo": "B"
+  },
+  {
+   "cod": "GCC129",
+   "nombre": "Sistemas Distribuídos",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GCC125"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 2147,
+   "subgrupo": "B"
+  },
+  {
+   "cod": "GCC130",
+   "nombre": "Compiladores",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GCC122"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 2148,
+   "subgrupo": "B"
+  },
+  {
+   "cod": "GCC144",
+   "nombre": "Desenvolvimento de Aplicativos para Dispositivos Móveis",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GCC125",
+    "GCC188"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 2161,
+   "subgrupo": "B"
+  },
+  {
+   "cod": "GCC158",
+   "nombre": "Redes de Sensores Sem Fio",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GCC261"
+   ],
+   "correq": [
+    "GCC125"
+   ],
+   "tipo": "electiva",
+   "ementa": 2175,
+   "subgrupo": "B"
+  },
+  {
+   "cod": "GCC159",
+   "nombre": "Redes Neurais Artificiais",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GMM102",
+    "GMM104",
+    "GAC124"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 2176,
+   "subgrupo": "B"
+  },
+  {
+   "cod": "GCC175",
+   "nombre": "Sistemas Gerenciadores de Banco de Dados",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GCC263"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 5702,
+   "subgrupo": "B"
+  },
+  {
+   "cod": "GCC180",
+   "nombre": "Computação em Nuvem",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GCC116",
+    "GCC125"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 6245,
+   "subgrupo": "B"
+  },
+  {
+   "cod": "GCC188",
+   "nombre": "Engenharia de Software",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GCC263"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 2195,
+   "subgrupo": "B"
+  },
+  {
+   "cod": "GCC219",
+   "nombre": "Interação Humano-Computador",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [
+    "GCC188"
+   ],
+   "tipo": "electiva",
+   "ementa": 4488,
+   "subgrupo": "B"
+  },
+  {
+   "cod": "GCC263",
+   "nombre": "Introdução a Sistemas de Banco de Dados",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GAC108"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 8794,
+   "subgrupo": "B"
+  },
+  {
+   "cod": "GCC271",
+   "nombre": "Internet das Coisas: Fundamentos e Aplicações",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GCC125",
+    "GCC117"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 9332,
+   "subgrupo": "B"
+  },
+  {
+   "cod": "GEA109",
+   "nombre": "Teoria das Estruturas",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GEA106"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 7321,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GEA121",
+   "nombre": "Projeto de Máquinas I",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [
+    "GAT121"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 2585,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GEE104",
+   "nombre": "Mecânica Geral",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GFI125",
+    "GMM102"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 9017,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GES102",
+   "nombre": "Estatística Experimental",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GES101"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 6365,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GFI144",
+   "nombre": "Física E",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GFI131"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 4836,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GMM103",
+   "nombre": "Introdução à Lógica",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 8029,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GNE273",
+   "nombre": "Resistência dos Materiais I",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GEA106"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 4695,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GNE292",
+   "nombre": "Resistência dos Materiais II",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GNE273"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 4716,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GNE306",
+   "nombre": "Dinâmica dos Sistemas Mecânicos",
+   "creditos": 3,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GEA106",
+    "GMM102"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 4733,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GNE310",
+   "nombre": "Elementos de Máquinas",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GNE292",
+    "GNE306"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 4738,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GNE311",
+   "nombre": "Processos de Fabricação I",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GNE312",
+    "GQM107"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 4739,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GNE312",
+   "nombre": "Metrologia",
+   "creditos": 3,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GEA173"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 4740,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GNE316",
+   "nombre": "Processos de Fabricação II",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GNE311"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 4761,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GNE317",
+   "nombre": "Mecanismos e Dinâmica das Máquinas",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GNE306"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 4762,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GNE320",
+   "nombre": "Processos de Fabricação III",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GNE316"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 4765,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GNE322",
+   "nombre": "Vibrações em Sistemas Mecânicos",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GNE306"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 4767,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GNE326",
+   "nombre": "Manutenção Industrial",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 4771,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GNE419",
+   "nombre": "Análise Modal de Estruturas",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [
+    "GNE322"
+   ],
+   "minimo": [
+    "GAT106"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 6727,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GNE420",
+   "nombre": "Dinâmica Veicular",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GNE306"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 6728,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GNE423",
+   "nombre": "Desenvolvimento de Sistemas de Produção Enxuta",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 6731,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GNE425",
+   "nombre": "Usinagem por Abrasão",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GNE311"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 6733,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GNE438",
+   "nombre": "Introdução à Engenharia Aeronáutica",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GEA106"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 7015,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GQM101",
+   "nombre": "Ciência dos Materiais",
+   "creditos": 3,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GQI101"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 9591,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GQM107",
+   "nombre": "Materiais Metálicos",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [
+    "GQM101"
+   ],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 9597,
+   "subgrupo": "C"
+  },
+  {
+   "cod": "GAE109",
+   "nombre": "Matemática Comercial e Financeira",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 1835,
+   "subgrupo": "D"
+  },
+  {
+   "cod": "GAE115",
+   "nombre": "Gestão de Custos",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 1841,
+   "subgrupo": "D"
+  },
+  {
+   "cod": "GAE117",
+   "nombre": "Administração Estratégica",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 1843,
+   "subgrupo": "D"
+  },
+  {
+   "cod": "GAE168",
+   "nombre": "Empreendedorismo",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 1894,
+   "subgrupo": "D"
+  },
+  {
+   "cod": "GDE124",
+   "nombre": "Língua Brasileira de Sinais (libras)",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 2246,
+   "subgrupo": "D"
+  },
+  {
+   "cod": "GDE165",
+   "nombre": "História e Culturas Afro-Brasileiras e Indígenas",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 5173,
+   "subgrupo": "D"
+  },
+  {
+   "cod": "GDI166",
+   "nombre": "Legislação e Direito Ambiental",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 4365,
+   "subgrupo": "D"
+  },
+  {
+   "cod": "GDI201",
+   "nombre": "Direito Internacional dos Direitos Humanos",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 5258,
+   "subgrupo": "D"
+  },
+  {
+   "cod": "GEL178",
+   "nombre": "Habilidades em Língua Inglesa I",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 2204,
+   "subgrupo": "D"
+  },
+  {
+   "cod": "GEL179",
+   "nombre": "Habilidades em Língua Inglesa II",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [
+    "GEL178"
+   ],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 2206,
+   "subgrupo": "D"
+  },
+  {
+   "cod": "GEL231",
+   "nombre": "Língua Inglesa em Contexto Acadêmico para Proficiência QCE A2",
+   "creditos": 4,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 7128,
+   "subgrupo": "D"
+  },
+  {
+   "cod": "GNU191",
+   "nombre": "Saúde e cuidados na primeira infância",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 10064,
+   "subgrupo": "D"
+  },
+  {
+   "cod": "GNU192",
+   "nombre": "Saúde e cuidados da mulher no pós parto",
+   "creditos": 2,
+   "pct_min": null,
+   "fuerte": [],
+   "minimo": [],
+   "correq": [],
+   "tipo": "electiva",
+   "ementa": 10065,
+   "subgrupo": "D"
+  }
+ ]
+}
