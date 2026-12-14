@@ -108,12 +108,15 @@ function carreraUI(){
   const semAbierto=semestreAbierto();
   $("bCerrar").hidden=!semAbierto; $("bCerrar").textContent=`Cerrar ${semAbierto}`;
   $("enCurso").innerHTML = curso.length ? curso.map(h=>{
-    const falta=60-h.nota;
-    const meta = falta>0 ? `te faltan ${fmtN(falta)} para 60` : "ya pasa de 60";
-    const txt = h.rec ? `Recuperación pendiente · ${meta}` : h.pendiente ? `Faltan notas por subir · ${meta}` : falta>0 ? `Te faltan ${fmtN(falta)} para 60` : "Va aprobando";
-    return `<button class="fila-m" data-mat="${h.cod}" style="--c:${notaColor(h.nota)}">
-      <span class="n"><b>${E(nombre(h.cod))}</b><small>${E(txt)}</small></span>
-      <span class="tag num">${h.nota}</span></button>`}).join("")
+    const ac=acumulado(h.cod), nota=h.nota??(ac.repartido?ac.obtenido:null);
+    const falta=nota==null?null:60-nota;
+    const meta = falta==null ? "sin notas todavía" : falta>0 ? `te faltan ${fmtN(falta)} para 60` : "ya pasa de 60";
+    const txt = h.rec ? `Recuperación pendiente · ${meta}` : h.pendiente ? `Faltan notas por subir · ${meta}`
+      : h.nota==null&&ac.repartido ? `Llevas ${fmtN(ac.obtenido)} de ${fmtN(ac.repartido)} repartidos` : falta==null ? "Sin notas todavía" : falta>0 ? `Te faltan ${fmtN(falta)} para 60` : "Va aprobando";
+    const fa=h.faltas||0, lim=limiteFaltas(h.cod);
+    return `<button class="fila-m" data-mat="${h.cod}" style="--c:${nota==null?"var(--suave)":notaColor(nota)}">
+      <span class="n"><b>${E(nombre(h.cod))}</b><small>${E(txt)}${fa?` · <span style="color:${fa>lim*.75?"var(--rosa)":"inherit"}">${fa} de ${lim} faltas</span>`:""}</small></span>
+      <span class="tag num">${nota==null?"—":fmtN(nota)}</span></button>`}).join("")
     : '<p class="nada">No tienes materias marcadas como cursando.</p>';
 
   const proy=CARRERA.proy;
@@ -130,7 +133,7 @@ function carreraUI(){
     return `<button class="fila-m" data-mat="${m.cod}" style="--c:${atras?"var(--limon)":"var(--suave)"}">
       <span class="n"><b>${E(m.nombre)}</b><small>${m.creditos} créditos${junto.length?" · junto con "+E(junto.join(", ")):""}</small></span>
       <span class="tag">Módulo ${m.modulo}</span></button>`}).join("")
-    + `<p class="ayuda" style="margin-top:6px">Y ${elec} electivas disponibles (abajo).</p>`;
+    + `<button class="btn fant" data-sub="electivas" style="margin-top:4px">Y ${elec} electivas disponibles ${ico("chev",'style="width:16px;height:16px"')}</button>`;
 
   const llaves=OBLIG.filter(m=>!aprobada(m.cod,false))
     .map(m=>({m,n:descendientes(m.cod).size})).filter(x=>x.n>0)
@@ -143,8 +146,10 @@ function carreraUI(){
   for(let k=1;k<=10;k++){
     const ms=OBLIG.filter(m=>m.modulo===k); if(!ms.length) continue;
     const ok=ms.filter(m=>aprobada(m.cod,false)).length;
-    mapa+=`<div class="modulo"><div class="cab"><h3>${k}º módulo</h3><span class="etq">${ok}/${ms.length}</span></div>
-      <div class="chips">${ms.map(chip).join("")}</div></div>`;
+    // abiertos de entrada: los módulos donde hay algo que hacer (cursando, disponible o por recuperar)
+    const activo=ms.some(m=>["cursando","disponible","cursada"].includes(estadoDe(m)));
+    mapa+=`<details class="modulo mod"${activo?" open":""}><summary><h3>${k}º módulo</h3><span class="etq">${ok}/${ms.length}</span></summary>
+      <div class="chips">${ms.map(chip).join("")}</div></details>`;
   }
   $("mapa").innerHTML=mapa; aplicarFiltroMapa();
 
@@ -154,9 +159,81 @@ function carreraUI(){
     const tema={A:"Control y automatización",B:"Computación",C:"Mecánica y materiales",D:"Gestión, idiomas y humanas"}[g];
     return `<details class="modulo"><summary>Subgrupo ${g} · ${tema} <span class="etq" style="display:inline">· ${ap} cr</span></summary>
       <div class="chips" style="margin-top:8px">${ms.map(chip).join("")}</div></details>`}).join("");
-  periodosUI(); arbolUI(); otrasUI();
+  periodosUI(); arbolUI(); otrasUI(); atajosUI();
   if(window.miniCarrera) miniCarrera();
 }
+
+/* ───────── Panel y subsecciones ─────────
+   El panel muestra lo general; cada tarjeta de "Explorar" abre una subsección dentro de la misma pestaña.
+   El botón atrás del celular vuelve al panel. */
+const SUBS = ["matricular","llaves","mapa","arbol","electivas","periodos"];
+function subCarrera(id,empujar=true){
+  $("carreraInicio").hidden=!!id;
+  SUBS.forEach(k=>$("sv-"+k).hidden=k!==id);
+  if(id) window.scrollTo(0,0);
+  if(empujar&&id){ try{ history.pushState({tab:"t5",sub:id},"") }catch(e){} }
+}
+window.subCarrera=subCarrera;
+function atajosUI(){
+  const c=creditos(false), disp=OBLIG.filter(m=>puedeCursar(m,CARRERA.proy)&&!(!CARRERA.proy&&cursando(m.cod))).length;
+  const llave=OBLIG.filter(m=>!aprobada(m.cod,false)).map(m=>({m,n:descendientes(m.cod).size})).sort((a,b)=>b.n-a.n)[0];
+  const ap=OBLIG.filter(m=>aprobada(m.cod,false)).length, cerrados=semestres().filter(s=>!hist().some(h=>h.sem===s&&h.est==="C")).length;
+  const T=[
+    ["matricular","lista","Puedes matricular",`${disp} obligatoria${disp===1?"":"s"} disponible${disp===1?"":"s"}`,"#FF00FF","#8338EC"],
+    ["llaves","llave","Materias llave",llave?`${llave.m.nombre} abre ${llave.n}`:"Nada pendiente","#C6FF33","#06FFA5"],
+    ["mapa","mapa","Mapa de la matriz",`${ap} de ${OBLIG.length} aprobadas`,"#06FFA5","#0034FF"],
+    ["arbol","arbol","Árbol de requisitos","Qué abre cada materia","#00FFFF","#8338EC"],
+    ["electivas","capas","Electivas",`${c.el} de ${TOT_EL} cr · y de otras carreras`,"#FF0080","#8338EC"],
+    ["periodos","reloj","Periodos",cerrados?`${cerrados} semestre${cerrados===1?"":"s"} cerrado${cerrados===1?"":"s"}`:"Ninguno cerrado aún","#0034FF","#00FFFF"]];
+  $("atajos").innerHTML=T.map(([id,ic,t,d,c1,c2])=>`<button class="card atajo" data-sub="${id}" style="--c:${c1};--c2:${c2}">
+    <span class="ic-vidrio">${ico(ic)}</span><span class="t">${t}</span><span class="d">${E(d)}</span><span class="flecha">${ico("chev")}</span></button>`).join("");
+  document.querySelectorAll("[data-volver]").forEach(b=>b.innerHTML=ico("atras"));
+}
+function textoModulos(){
+  const ds=[...document.querySelectorAll("#mapa .mod:not([hidden])")];
+  $("bModulos").textContent = ds.length&&ds.every(d=>d.open) ? "Cerrar todos" : "Abrir todos";
+}
+
+/* ───────── Faltas ─────────
+   En la UFLA reprobás por faltas con menos de 75% de asistencia. Las faltas se cuentan por hora-aula,
+   como en el SIG: una clase de 2 horas son 2 faltas. Cada crédito son 17 horas-aula. */
+const limiteFaltas = cod => Math.floor((materia(cod)?.creditos||4)*17*.25);
+
+/* ───────── Notas por evaluación ─────────
+   Las evaluaciones salen de la agenda: cada grupo de la agenda se enlaza con una materia de la matriz.
+   El peso se toma del nombre ("P1 — 15%", "Prova 2 — 25 pts") y se puede corregir. */
+const EVAL = ["PROVA","TESTE","RELATORIO","ENTREGA","PRESENTACION"];
+const sinT = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function codDeGrupo(g){
+  if(CARRERA.grupos&&g in CARRERA.grupos) return CARRERA.grupos[g];
+  const tk=sinT(g).replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean);
+  const sigla=m=>sinT(m.nombre).split(/\s+/).filter(w=>!["e","de","da","do","dos","das","para","aos"].includes(w)).map(w=>w[0]).join("");
+  const enHist=new Set(hist().map(h=>h.cod)), ult=semestres().slice(-1)[0];
+  const cand=MAT.filter(m=>{const w=sinT(m.nombre).split(/\s+/);
+    return (tk.length===1&&sigla(m)===tk[0]) || tk.every(t=>w.some(x=>x.startsWith(t)))});
+  const peso=m=>(hist().some(h=>h.cod===m.cod&&h.sem===ult)?0:enHist.has(m.cod)?1:2)*1000+m.nombre.length;
+  return cand.sort((a,b)=>peso(a)-peso(b))[0]?.cod||null;
+}
+window.selectorMateria = g => {
+  const sel=codDeGrupo(g), propias=[...new Set(hist().map(h=>h.cod))].filter(c=>POR_COD[c]);
+  const op=c=>`<option value="${c}"${c===sel?" selected":""}>${E(nombre(c))}</option>`;
+  return `<select data-grupo="${E(g)}" aria-label="Materia de ${E(g)}">
+    <option value=""${sel?"":" selected"}>Sin materia</option>
+    <optgroup label="Tus materias">${propias.map(op).join("")}</optgroup>
+    <optgroup label="Toda la matriz">${MAT.filter(m=>!propias.includes(m.cod)).sort((a,b)=>a.nombre.localeCompare(b.nombre)).map(m=>op(m.cod)).join("")}</optgroup></select>`;
+};
+const pesoDe = n => { if(/total/i.test(n)) return null; const m=n.match(/(\d+(?:[.,]\d+)?)\s*(%|pts?\b|puntos)/i); return m?parseFloat(m[1].replace(",",".")):null };
+function evaluaciones(cod){
+  return td().filter(i=>codDeGrupo(i.g)===cod && (EVAL.includes(i.t)||pesoDe(i.n)!=null) && !/^cierran/i.test(i.n))
+    .sort((a,b)=>a.f.localeCompare(b.f))
+    .map(i=>{const r=(CARRERA.notas||{})[i.id]||{}; return {...i, vale:r.v??pesoDe(i.n), saco:r.s??null}});
+}
+function acumulado(cod){
+  let obtenido=0, repartido=0, total=0;
+  evaluaciones(cod).forEach(v=>{ if(v.vale!=null) total+=v.vale; if(v.saco!=null){ obtenido+=v.saco; repartido+=v.vale??0 } });
+  return {obtenido, repartido, total};
+}
+window.notaDe = i => { const r=(CARRERA?.notas||{})[i.id]; if(!r||r.s==null) return ""; const v=r.v??pesoDe(i.n); return v!=null?`${fmtN(r.s)} de ${fmtN(v)}`:`Nota ${fmtN(r.s)}` };
 
 /* ───────── Periodos ───────── */
 const semestres = () => [...new Set(hist().map(h=>h.sem))].filter(Boolean).sort();
@@ -182,7 +259,8 @@ function periodosUI(){
    Se usa una vez por semestre: abre la misma hoja inferior que el detalle de una materia. */
 function abrirCierre(){
   const sem=semestreAbierto(); if(!sem) return;
-  const filas=hist().map((h,i)=>({...h,i})).filter(h=>h.sem===sem&&h.est==="C");
+  const filas=hist().map((h,i)=>({...h,i})).filter(h=>h.sem===sem&&h.est==="C")
+    .map(h=>h.nota==null&&acumulado(h.cod).repartido?{...h,nota:acumulado(h.cod).obtenido}:h);
   const propuesto=h=>h.rec||h.pendiente||h.nota==null?"C":h.nota>=60?"A":"R";
   $("hojaC").innerHTML=`
     <button class="ic" style="position:absolute;top:10px;right:10px" onclick="this.closest('dialog').close()" aria-label="Cerrar">${ico("x")}</button>
@@ -339,6 +417,11 @@ function aplicarFiltroMapa(){
     ch.classList.toggle("oculto", filtroMapa==="disponible" ? !(e==="disponible"||e==="cursada")
       : filtroMapa==="pend" ? e==="aprobada" : false);
   });
+  // con un filtro puesto se ven abiertos solo los módulos que tienen algo; los vacíos se esconden
+  if(filtroMapa!=="todas") document.querySelectorAll("#mapa .mod").forEach(d=>{
+    const hay=d.querySelector(".chip:not(.oculto)"); d.hidden=!hay; d.open=!!hay });
+  else document.querySelectorAll("#mapa .mod").forEach(d=>d.hidden=false);
+  textoModulos();
   document.querySelectorAll("#filtroMapa button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===filtroMapa));
 }
 
@@ -350,6 +433,30 @@ window.miniCarrera=()=>{
 };
 
 /* ───────── Hoja de detalle ───────── */
+function bloqueSemestre(cod){
+  const hi=hist().findIndex(h=>h.cod===cod&&h.est==="C"), h=hist()[hi], lim=limiteFaltas(cod), fa=h.faltas||0;
+  const ev=evaluaciones(cod), ac=acumulado(cod);
+  const necesita=60-ac.obtenido, quedan=Math.max(0,100-ac.repartido);
+  const resumen = !ac.repartido ? "Pon lo que vas sacando y la app suma."
+    : necesita<=0 ? `Llevas ${fmtN(ac.obtenido)} de ${fmtN(ac.repartido)}: ya pasas de 60.`
+    : `Llevas ${fmtN(ac.obtenido)} de ${fmtN(ac.repartido)}. Necesitas ${fmtN(necesita)} de los ${fmtN(quedan)} que quedan.`;
+  return `<p class="sub">Notas de este semestre</p>
+    <p class="ayuda" style="margin-bottom:8px">${resumen}</p>
+    <div class="lista-m">${ev.length?ev.map(v=>`<div class="tf ev" data-ev="${v.id}">
+      <span class="tn">${E(v.n.replace(/\s*—\s*\d+(?:[.,]\d+)?\s*(%|pts?|puntos).*$/i,""))}<span class="tc" style="display:block;font-weight:500">${fx(v.f)}</span></span>
+      <input data-nota="s" type="number" inputmode="decimal" min="0" value="${v.saco??""}" placeholder="—" aria-label="Lo que sacaste en ${E(v.n)}">
+      <span class="de">de</span>
+      <input data-nota="v" type="number" inputmode="decimal" min="0" value="${v.vale??""}" placeholder="?" aria-label="Lo que vale ${E(v.n)}">
+    </div>`).join(""):`<p class="ayuda" style="margin:0">No hay evaluaciones de esta materia en la agenda. Enlaza su grupo en Ajustes → Grupos.</p>`}</div>
+    <p class="sub">Faltas</p>
+    <div class="faltas" data-i="${hi}">
+      <button class="ic" data-falta="-1" aria-label="Quitar una falta"${fa?"":" disabled"}>${ico("menos")}</button>
+      <span class="num">${fa}</span>
+      <button class="ic" data-falta="1" aria-label="Sumar una falta">${ico("mas")}</button>
+      <span class="lim">de ${lim} permitidas<br><small>Por hora-aula, como en el SIG</small></span>
+    </div>
+    <div class="riel" style="margin-top:10px"><div class="lleno" style="width:${Math.min(100,fa/lim*100)}%;--c:${fa>lim*.75?"#FF0080":"#00FFFF"};--c2:${fa>lim*.75?"#FF00FF":"#0034FF"}"></div></div>`;
+}
 function abrir(cod){
   const m=materia(cod); if(!m) return;
   const e=estadoDe(m), reqs=requisitos(m,false);
@@ -360,6 +467,7 @@ function abrir(cod){
     <h3 id="hojaT" style="padding-right:36px">${E(m.nombre)}</h3>
     <p class="cod">${m.cod} · ${m.creditos} créditos · ${m.tipo==="obligatoria"?`${m.modulo}º módulo`:m.tipo==="otra"?E(m.cursos.join(" · ")):`Electiva, subgrupo ${m.subgrupo}`} · <span style="color:var(--tinta)">${{aprobada:"Aprobada",cursando:"Cursando",cursada:"Cursada (vale como mínimo)",disponible:"Puedes cursarla",bloqueada:"Bloqueada"}[e]}</span></p>
     ${ints.filter(h=>h.est==="C"&&(h.pendiente||h.rec)).map(h=>`<p class="ayuda" style="margin:12px 0 0;color:var(--limon)">${E(h.rec?"Tienes recuperación pendiente.":h.pendiente)}</p>`).join("")}
+    ${e==="cursando"?bloqueSemestre(cod):""}
     <p class="sub">Requisitos</p>
     <div class="req">${reqs.length?reqs.map(r=>`<div class="${r.ok}">${ico(r.ok==="ok"?"check":r.ok==="medio"?"half":"x")}
       <span style="color:var(--tinta)">${r.tipo}: ${r.cod?E(nombre(r.cod)):E(r.txt)}</span></div>`).join(""):'<div style="color:var(--suave)">Ninguno</div>'}</div>
@@ -385,6 +493,16 @@ function abrir(cod){
 
 document.addEventListener("click",async e=>{
   const ch=e.target.closest("[data-mat]"); if(ch){abrir(ch.dataset.mat);return}
+  const sb=e.target.closest("[data-sub]"); if(sb){subCarrera(sb.dataset.sub);return}
+  if(e.target.closest("[data-volver]")){history.state&&history.state.sub?history.back():subCarrera(null,false);return}
+  if(e.target.closest("#bModulos")){const ds=[...document.querySelectorAll("#mapa .mod:not([hidden])")], abrirT=!ds.every(d=>d.open);
+    ds.forEach(d=>d.open=abrirT); textoModulos(); return}
+  const se=e.target.closest("#segElec button");
+  if(se){const o=se.dataset.el==="otras"; $("elPropias").hidden=o; $("elOtras").hidden=!o;
+    document.querySelectorAll("#segElec button").forEach(b=>b.setAttribute("aria-pressed",b===se)); return}
+  const bf=e.target.closest("[data-falta]");
+  if(bf){const h=hist()[+bf.closest("[data-i]").dataset.i]; h.faltas=Math.max(0,(h.faltas||0)+(+bf.dataset.falta));
+    await guardar(); carreraUI(); abrir(h.cod); return}
   if(e.target.closest("#bCerrar")){abrirCierre();return}
   if(e.target.closest("#bConfirmarCierre")){await confirmarCierre();return}
   const nd=e.target.closest("[data-nodo]");
@@ -404,9 +522,20 @@ document.addEventListener("click",async e=>{
 });
 $("hoja").addEventListener("click",e=>{ if(e.target===$("hoja")) $("hoja").close() });
 $("hoja").addEventListener("change",async e=>{
+  const ev=e.target.closest("[data-ev]");
+  if(ev){ const id=ev.dataset.ev, r=(CARRERA.notas||={})[id]||={}, v=parseFloat(e.target.value);
+    r[e.target.dataset.nota]=isNaN(v)?null:Math.max(0,v);
+    await guardar(); carreraUI(); lista(); abrir($("hoja").dataset.cod); return }
   const fila=e.target.closest("[data-i]"); if(!fila) return;
   const h=hist()[+fila.dataset.i], campo=e.target.dataset.campo;
   if(campo==="nota"){const v=parseFloat(e.target.value); h.nota=isNaN(v)?null:Math.max(0,Math.min(100,v))}
   if(campo==="est"){h.est=e.target.value; if(h.est!=="C"){delete h.rec; delete h.pendiente}}
   await guardar(); carreraUI(); inicio(); abrir(h.cod);
+});
+
+document.addEventListener("toggle",e=>{ if(e.target.classList?.contains("mod")) textoModulos() },true);
+// enlazar un grupo de la agenda con su materia
+document.addEventListener("change",async e=>{
+  const g=e.target.dataset?.grupo; if(g==null) return;
+  (CARRERA.grupos||={})[g]=e.target.value||null; await guardar(); carreraUI(); lista();
 });

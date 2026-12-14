@@ -12,7 +12,17 @@ const ICO = {
   half:'<circle cx="12" cy="12" r="7"/><path d="M12 5a7 7 0 0 1 0 14z" fill="currentColor"/>',
   arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
   warn:'<path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/>',
-  link:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'
+  link:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  chev:'<path d="m9 5 7 7-7 7"/>',
+  atras:'<path d="m15 5-7 7 7 7"/>',
+  mas:'<path d="M12 5v14M5 12h14"/>',
+  menos:'<path d="M5 12h14"/>',
+  lista:'<rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>',
+  llave:'<circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 7l3 3M14 9l2 2"/>',
+  mapa:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+  arbol:'<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.5 6H11a3 3 0 0 1 3 3v0a3 3 0 0 0 1.5 2.6M8.5 18H11a3 3 0 0 0 3-3v0a3 3 0 0 1 1.5-2.6"/>',
+  capas:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+  reloj:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'
 };
 const ico = (k, extra='') => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ${extra}>${ICO[k]}</svg>`;
 
@@ -148,7 +158,7 @@ function fila(i){
   return `<div class="item${tarde?" tarde":""}${i.hecho?" hecho":""}" style="${gv(i.t)}">
    <div class="d"><span class="num">${i.hecho?"✓":tarde?-n:n}</span>
      <i>${i.hecho?"HECHA":tarde?(n===-1?"DÍA ATRÁS":"DÍAS ATRÁS"):n===0?"HOY":n===1?"DÍA":"DÍAS"}</i></div>
-   <div class="c"><h4>${E(i.n)}</h4><p class="m">${E(i.g)} · ${E(d.e)} · ${fx(i.f)}</p>
+   <div class="c"><h4>${E(i.n)}</h4><p class="m">${E(i.g)} · ${E(d.e)} · ${fx(i.f)}${window.notaDe&&notaDe(i)?` · <b style="color:var(--tinta)">${notaDe(i)}</b>`:""}</p>
    ${i.d?`<p class="nt">${E(i.d)}</p>`:""}
    ${tarde?`<button class="btn sec chico repro" data-repro="${i.id}">Reprogramar</button>`:""}</div>
    <div class="acc">
@@ -193,10 +203,15 @@ function irA(id,empujar){
   if(empujar){ try{ history.pushState({tab:id},"") }catch(e){} }
 }
 document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>{
+  // tocar Carrera estando en una subsección vuelve al panel
+  if(b.id==="t5"&&window.subCarrera) subCarrera(null,false);
   if(b.getAttribute("aria-selected")==="true")return;
   irA(b.id,true);
 });
-window.addEventListener("popstate",e=>{ irA(e.state&&e.state.tab||"t1",false) });
+window.addEventListener("popstate",e=>{
+  irA(e.state&&e.state.tab||"t1",false);
+  if(window.subCarrera) subCarrera(e.state&&e.state.sub||null,false);
+});
 try{ history.replaceState({tab:"t1"},"") }catch(e){}
 
 ["fT","fG","fV"].forEach(id=>$(id).onchange=lista);
@@ -355,8 +370,8 @@ function gruposUI(){
     .map(i=>({...i,...(editadas[i.id]||{})})).forEach(i=>cnt[i.g]=(cnt[i.g]||0)+1);
   const act=Object.keys(cnt).filter(g=>!archivados.includes(g)).sort();
   const arc=archivados.slice().sort();
-  $("glista").innerHTML=act.map(g=>`<div class="gf"><span class="gn">${E(g)}</span>
-      <span class="gc">${cnt[g]}</span>
+  $("glista").innerHTML=act.map(g=>`<div class="gf"><span class="gn">${E(g)}<span class="gc" style="display:block;font-weight:500">${cnt[g]} actividades</span></span>
+      ${window.selectorMateria?selectorMateria(g):""}
       <button class="btn sec chico" data-arch="${E(g)}">Archivar</button></div>`).join("")
    +(arc.length?`<p class="sub">Archivados</p>`+arc.map(g=>`<div class="gf arch"><span class="gn">${E(g)}</span>
       <span class="gc">${cnt[g]||0}</span>

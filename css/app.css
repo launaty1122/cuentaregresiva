@@ -188,8 +188,8 @@ details[open] summary::before{content:"– "}
 .barras{display:grid;gap:16px;align-content:center}
 .barra .t{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:8px}
 .barra .t span:last-child{color:var(--suave);font-variant-numeric:tabular-nums}
-.barra .riel{height:10px;border-radius:99px;background:rgba(178,170,255,.1);overflow:hidden}
-.barra .lleno{height:100%;min-width:10px;border-radius:inherit;background:linear-gradient(90deg,var(--c),var(--c2));
+.riel,.barra .riel{height:10px;border-radius:99px;background:rgba(178,170,255,.1);overflow:hidden}
+.riel .lleno,.barra .lleno{height:100%;min-width:10px;border-radius:inherit;background:linear-gradient(90deg,var(--c),var(--c2));
   box-shadow:0 0 14px var(--c);transform-origin:left;animation:llenar 900ms var(--ease-out) both}
 @keyframes llenar{from{transform:scaleX(0)}}
 .lista-m{display:grid;gap:8px}
@@ -214,7 +214,36 @@ details[open] summary::before{content:"– "}
 .seg button[aria-pressed=true]{color:#fff;background:linear-gradient(135deg,var(--violeta),var(--magenta))}
 .modulo{margin-bottom:20px}
 .modulo .cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.modulo .cab h3{font:600 13px var(--display);letter-spacing:-.01em;color:var(--suave)}
+.modulo .cab h3,.mod summary h3{font:600 13px var(--display);letter-spacing:-.01em;color:var(--suave)}
+.mod{margin-bottom:10px}
+.mod summary{display:flex;align-items:center;gap:6px}
+.mod summary .etq{margin-left:auto}
+.mod .chips{margin:6px 0 10px}
+
+/* ───────── Panel de Carrera: tarjetas de "Explorar" ───────── */
+.atajos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.atajo{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font:inherit;color:inherit;cursor:pointer;
+  padding:16px 16px 18px;border-radius:var(--r-lg);min-height:138px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 10%,var(--capa)),var(--capa) 60%);
+  transition:transform 160ms var(--ease-out),border-color 160ms}
+.atajo:active{transform:scale(.97)}
+.atajo .t{font:600 15px/1.2 var(--display);letter-spacing:-.02em;margin-top:10px}
+.atajo .d{font-size:13px;line-height:1.35;color:var(--suave)}
+.atajo .flecha{position:absolute;top:18px;right:14px;color:var(--suave)}
+.atajo .flecha .ico{width:18px;height:18px}
+/* ícono de vidrio: degradado del color de la tarjeta, brillo arriba y halo */
+.ic-vidrio{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:#fff;
+  background:linear-gradient(145deg,var(--c),var(--c2));
+  box-shadow:0 8px 18px -8px var(--c),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -6px 12px -6px rgba(0,0,0,.3)}
+.ic-vidrio .ico{width:22px;height:22px;stroke-width:2}
+@media (hover:hover) and (pointer:fine){ .atajo:hover{border-color:var(--borde2);transform:translateY(-2px)} }
+
+/* Subsecciones: cabecera con volver */
+.sv-cab{display:flex;align-items:center;gap:6px;margin:0 0 18px -8px}
+.sv-cab h1{font-size:26px}
+.fila-ctl{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fila-ctl .seg{margin-bottom:12px}
+.fila-ctl .btn.fant{font-size:14px;margin-bottom:12px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{display:inline-flex;align-items:center;gap:7px;font:600 13.5px/1.25 var(--sans);color:var(--tinta);cursor:pointer;text-align:left;
   background:var(--capa);border:1px solid var(--borde);border-radius:14px;padding:9px 12px;max-width:100%;
@@ -326,6 +355,17 @@ input[type=color]{width:40px;height:40px;padding:3px;border-radius:12px;cursor:p
   border-radius:var(--r-md);padding:10px 12px;margin-bottom:8px}
 .tf .tn,.gf .gn{flex:1;font:700 15px var(--sans)}
 .tf .tc,.gf .gc{font-size:13.5px;color:var(--suave)}
+/* evaluación: lo que sacaste "de" lo que vale */
+.tf.ev{gap:8px}
+.tf.ev .tn{font-size:14.5px;min-width:0}
+.tf.ev input{width:62px;padding:9px 8px;text-align:center}
+.tf.ev .de{font-size:13px;color:var(--suave)}
+.faltas{display:flex;align-items:center;gap:10px}
+.faltas .ic{background:var(--fondo2);border:1px solid var(--borde2)}
+.faltas .ic:disabled{opacity:.35}
+.faltas .num{font-size:36px;min-width:44px;text-align:center}
+.faltas .lim{font-size:14px;color:var(--suave);line-height:1.3;margin-left:4px}
+.faltas .lim small{font-size:12.5px;color:var(--tenue)}
 .gf.arch .gn{color:var(--suave);font-weight:500}
 
 @media (max-width:430px){
@@ -340,3 +380,6 @@ input[type=color]{width:40px;height:40px;padding:3px;border-radius:12px;cursor:p
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:1ms!important}
 }
+/* grupo de la agenda: nombre y archivar arriba, la materia enlazada abajo a todo el ancho */
+.gf{flex-wrap:wrap}
+.gf select[data-grupo]{order:3;flex:1 1 100%;min-width:0}
