@@ -57,9 +57,9 @@
 <!-- ═════════ AGREGAR ═════════ -->
 <section class="vista" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
   <h1>Agregar</h1>
-  <p class="ayuda">Pegá el cronograma o el plano de ensino como venga (tabla, lista, mensaje de WhatsApp) o subí una foto. Se leen las fechas, se clasifican y revisás antes de agregar.</p>
+  <p class="ayuda">Pega el cronograma o el plano de ensino como venga (tabla, lista, mensaje de WhatsApp) o sube una foto. Se leen las fechas, se clasifican y revisas antes de agregar.</p>
   <div class="zona">
-    <textarea id="txt" placeholder="Pegá acá el texto del cronograma…"></textarea>
+    <textarea id="txt" placeholder="Pega acá el texto del cronograma…"></textarea>
     <div class="botones">
       <input type="file" id="img" accept="image/*" hidden>
       <button class="btn sec" id="bImg">Subir foto</button>
@@ -86,10 +86,14 @@
   <p class="fecha" id="carreraSub"></p>
   <div class="resumen" id="resumen"></div>
 
-  <h2>Este semestre</h2>
+  <div class="cab-sec"><h2>Este semestre</h2><button class="btn fant" id="bCerrar" hidden></button></div>
   <div class="lista-m" id="enCurso"></div>
 
-  <h2>Podés matricular</h2>
+  <h2>Periodos</h2>
+  <p class="ayuda">Tus semestres anteriores con sus notas. El CR es el promedio de ese semestre; el CRA, cómo quedó tu promedio general al cerrarlo.</p>
+  <div id="periodos"></div>
+
+  <h2>Puedes matricular</h2>
   <p class="ayuda" id="proyTxt"></p>
   <div class="seg" role="group" aria-label="Proyección">
     <button id="proyNo" aria-pressed="true">Con lo aprobado hoy</button>
@@ -117,7 +121,7 @@
   <div id="mapa"></div>
 
   <h2>Árbol de requisitos</h2>
-  <p class="ayuda">Cada columna es un módulo. Tocá una materia para iluminar su camino: lo que necesitás antes y lo que abre después. Tocala otra vez para ver el detalle.</p>
+  <p class="ayuda">Cada columna es un módulo. Toca una materia para iluminar su camino: lo que necesitas antes y lo que abre después. Tócala otra vez para ver el detalle.</p>
   <div class="leyenda">
     <span><svg width="26" height="8"><path d="M1 4h24" stroke="currentColor" stroke-width="2"/></svg>Fuerte (aprobada)</span>
     <span><svg width="26" height="8"><path d="M1 4h24" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/></svg>Mínimo (nota ≥50)</span>
@@ -126,7 +130,7 @@
   <div class="arbol-caja" id="arbolCaja"><div id="arbol"></div></div>
 
   <h2>Electivas</h2>
-  <p class="ayuda">Necesitás 24 créditos (340 h) de electivas. Tocá una para ver sus requisitos.</p>
+  <p class="ayuda">Necesitas 24 créditos (340 h) de electivas. Toca una para ver sus requisitos.</p>
   <div id="electivas"></div>
 
   <h2>De otras carreras</h2>
@@ -139,7 +143,7 @@
 <section class="vista" id="p4" role="tabpanel" aria-labelledby="t4" hidden>
   <h1>Ajustes</h1>
   <p class="sub">Tipos y colores</p>
-  <p class="ayuda">Tocá un color para cambiarlo. Podés crear los tipos que necesites.</p>
+  <p class="ayuda">Toca un color para cambiarlo. Puedes crear los tipos que necesites.</p>
   <div id="tlista"></div>
   <div class="zona" style="margin-top:14px">
     <form class="man" id="nt" style="margin-top:0">
@@ -155,10 +159,10 @@
   <p class="sub">Papelera</p>
   <div id="plista"></div>
   <p class="sub">Calendario</p>
-  <p class="ayuda">Bajá todas las pendientes como archivo .ics. En Google Calendar: Configuración → Importar.</p>
+  <p class="ayuda">Baja todas las pendientes como archivo .ics. En Google Calendar: Configuración → Importar.</p>
   <div class="botones"><button class="btn sec" id="bIcs">Bajar calendario (.ics)</button></div>
   <p class="sub">Respaldo</p>
-  <p class="ayuda">Una copia de tu agenda y tu historial. Sirve para pasar a otro dispositivo o no perder nada si limpiás el navegador.</p>
+  <p class="ayuda">Una copia de tu agenda y tu historial. Sirve para pasar a otro dispositivo o no perder nada si limpias el navegador.</p>
   <div class="botones">
     <button class="btn sec" id="bExp">Bajar copia</button>
     <input type="file" id="fImp" accept=".json,application/json" hidden>

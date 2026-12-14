@@ -85,12 +85,12 @@ function inicio(){
         <a class="btn sec chico" href="${gcal(prox)}" target="_blank" rel="noopener">${ico("cal")}A Google Calendar</a>
       </div></article>`;
   } else html+=`<article class="card neon hero" style="--c:#06FFA5;--c2:#0034FF"><div><span class="etq">Lo próximo</span>
-      <h3>No tenés nada pendiente.</h3><p class="m">Agregá un cronograma desde el botón +.</p></div></article>`;
+      <h3>No tienes nada pendiente.</h3><p class="m">Agrega un cronograma desde el botón +.</p></div></article>`;
 
   const sem7=pendientes.filter(i=>dd(i.f)<=7).length;
   html+=`<button class="card neon mini" data-ir="t2" style="${vencidas.length?"--c:#FF0080;--c2:#FF00FF":"--c:#06FFA5;--c2:#39FF14"}">
     <span class="etq">Vencidas sin marcar</span><span class="num">${vencidas.length}</span>
-    <p>${vencidas.length?"Marcalas o reprogramalas":"Todo al día"}</p></button>`;
+    <p>${vencidas.length?"Márcalas o reprográmalas":"Todo al día"}</p></button>`;
   html+=`<button class="card neon mini" data-ir="t5" style="--c:#0034FF;--c2:#00FFFF" id="miniCarrera">
     <span class="etq">Carrera</span><span class="num">—</span><p>Avance del curso</p></button>`;
 
@@ -101,7 +101,7 @@ function inicio(){
   html+=`<article class="card semana"><span class="etq">Próximos 7 días · ${sem7} ${plural(sem7,"actividad","actividades")}</span>
     <div class="dias">${dias.map((d,k)=>`<div class="dia${k===0?" hoy":""}">${d.toLocaleDateString("es",{weekday:"short"}).replace(".","")}
       <b>${d.getDate()}</b><div class="pila">${porDia[k].map(i=>`<i class="orbe" style="${gv(i.t)}" title="${E(i.n)}"></i>`).join("")}</div></div>`).join("")}</div>
-    ${pesada>=0?`<p class="alerta-sem">${ico("warn",'style="width:16px;height:16px"')} El ${dias[pesada].toLocaleDateString("es",{weekday:"long"})} tenés más de una evaluación.</p>`:""}
+    ${pesada>=0?`<p class="alerta-sem">${ico("warn",'style="width:16px;height:16px"')} El ${dias[pesada].toLocaleDateString("es",{weekday:"long"})} tienes más de una evaluación.</p>`:""}
   </article>`;
   $("bento").innerHTML=html;
   if(window.miniCarrera) window.miniCarrera();
@@ -122,7 +122,7 @@ function ruedas(){
   const v=td().filter(i=>{const n=dd(i.f);
     return !i.hecho && n>=0 && n<=lim && (!t||i.t===t) && (!g||i.g===g)});
   $("ruedas").innerHTML= !v.length
-   ? '<p class="nada">Nada en ese rango. Ampliá el rango arriba.</p>'
+   ? '<p class="nada">Nada en ese rango. Amplía el rango arriba.</p>'
    : v.map(i=>{const n=dd(i.f), tope=Math.min(lim,60), p=Math.max(.04,Math.min(1,1-n/tope));
      return `<article class="card halo rueda" style="${gv(i.t)};--glow:${urg(n)*.4}">
        <div class="aro" style="--p:${(p*100).toFixed(1)}%" role="img" aria-label="${E(i.n)}: faltan ${n} días">
@@ -222,7 +222,7 @@ document.addEventListener("click",async e=>{
   if(b.dataset.cancel!==undefined){editando=null; cerrarEdicion(); return}
   if(b.dataset.del!==undefined){const id=b.dataset.del;
     const it=td().find(x=>x.id===id)||{n:"esta actividad"};
-    if(!await pregunta(`¿Quitar "${it.n}"?\n\nPodés recuperarla después desde Ajustes.`,"Quitar"))return;
+    if(!await pregunta(`¿Quitar "${it.n}"?\n\nPuedes recuperarla después desde Ajustes.`,"Quitar"))return;
     if(id.startsWith("s")) ocultas.push(id); else extra=extra.filter(i=>i.id!==id);
     hechas=hechas.filter(x=>x!==id); delete editadas[id];
     await guardar(); pintar(); return}
@@ -233,7 +233,7 @@ document.addEventListener("click",async e=>{
     archivados=archivados.filter(g=>g!==b.dataset.desarch);
     await guardar(); pintar(); return}
   if(b.dataset.arch!==undefined){
-    if(!await pregunta(`¿Archivar "${b.dataset.arch}"?\n\nSe esconde de todas las vistas. Lo recuperás cuando quieras.`,"Archivar"))return;
+    if(!await pregunta(`¿Archivar "${b.dataset.arch}"?\n\nSe esconde de todas las vistas. Lo recuperas cuando quieras.`,"Archivar"))return;
     archivados.push(b.dataset.arch); await guardar(); pintar(); return}
 });
 
@@ -260,7 +260,7 @@ $("img").onchange=e=>{const f=e.target.files[0]; if(!f)return;
 
 $("bLeer").onclick=async()=>{
   const txt=$("txt").value.trim(), est=$("est"), bt=$("bLeer");
-  if(!txt&&!foto){est.textContent="Pegá texto o subí una foto primero.";return}
+  if(!txt&&!foto){est.textContent="Pega texto o sube una foto primero.";return}
   bt.disabled=true; est.textContent="Leyendo…";
   const guia=`Hoy es ${new Date().toISOString().slice(0,10)}. Extrae SOLO las actividades con fecha que requieran accion o presencia (pruebas, entregas, practicas, seminarios, tramites, eventos).
 Responde UNICAMENTE un array JSON, sin markdown ni explicacion. Cada objeto:
@@ -280,7 +280,7 @@ Si el ano no aparece, asume el ano en curso o el siguiente si la fecha ya paso.`
     pend=JSON.parse(s.slice(s.indexOf("["),s.lastIndexOf("]")+1));
     est.textContent=pend.length?`Encontré ${pend.length}.`:"No encontré fechas.";
     verPrev();
-  }catch(err){console.error(err);est.textContent="No se pudo leer. Esta función todavía necesita conexión con la IA; mientras tanto agregá a mano abajo."}
+  }catch(err){console.error(err);est.textContent="No se pudo leer. Esta función todavía necesita conexión con la IA; mientras tanto agrega a mano abajo."}
   bt.disabled=false;
 };
 
@@ -290,12 +290,12 @@ function verPrev(){
   if(!pend.length){c.innerHTML="";return}
   const desc=[...new Set(pend.map(p=>p.t).filter(t=>!TIPOS[t]))];
   const bloqueNuevos = desc.length ? `<div class="nuevos">
-      <p class="q">${desc.length===1?"Encontré un tipo que no tenés":"Encontré tipos que no tenés"}. ¿Los creo? Si los dejás sin marcar, esas actividades quedan como Trámite.</p>
+      <p class="q">${desc.length===1?"Encontré un tipo que no tienes":"Encontré tipos que no tienes"}. ¿Los creo? Si los dejas sin marcar, esas actividades quedan como Trámite.</p>
       ${desc.map((t,i)=>`<label class="nt2"><input type="checkbox" checked data-nt="${t}">
         <input type="color" value="${PAL[i%PAL.length]}" data-ntc="${t}" aria-label="Color de ${E(t)}">
         <span>${E(t.charAt(0)+t.slice(1).toLowerCase())}</span></label>`).join("")}
     </div>` : "";
-  c.innerHTML=`<div class="card prev"><h4>Revisá antes de agregar</h4>${pend.map((p,i)=>
+  c.innerHTML=`<div class="card prev"><h4>Revisa antes de agregar</h4>${pend.map((p,i)=>
     `<label class="pf"><input type="checkbox" checked data-i="${i}">
      <span><span class="t">${E(p.n)}</span><br><span class="s">${E(p.g)} · ${TIPOS[p.t]?E(TIPOS[p.t].e):E(p.t.charAt(0)+p.t.slice(1).toLowerCase())} · ${fx(p.f)}</span></span></label>`).join("")}
     ${bloqueNuevos}

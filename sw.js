@@ -1,7 +1,7 @@
 /* Hace que la app se pueda instalar y abra sin internet.
    Archivos propios: primero la red (para ver siempre la última versión), si no hay, la copia guardada.
    Fuentes de Google: primero la copia guardada. */
-const CACHE = "cuanto-falta-v2";
+const CACHE = "cuanto-falta-v3";
 const BASE = ["./", "index.html", "css/app.css", "js/semestre.js", "js/app.js", "js/carrera.js",
   "datos/matriz-G022-202301.js", "manifest.webmanifest", "iconos/icono-192.png", "iconos/icono-512.png"];
 
@@ -24,7 +24,8 @@ self.addEventListener("fetch", e => {
     return;
   }
   if (url.origin !== location.origin) return;
-  e.respondWith(fetch(r).then(res => {
+  // no-cache: pregunta siempre al servidor si hay versión nueva, para que los cambios lleguen enseguida
+  e.respondWith(fetch(r, { cache: "no-cache" }).then(res => {
     if (res.ok) { const copia = res.clone(); caches.open(CACHE).then(c => c.put(r, copia)); }
     return res;
   }).catch(() => caches.match(r, { ignoreSearch: true })

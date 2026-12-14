@@ -38,27 +38,29 @@ function creditos(proy=CARRERA.proy){
   return {ob, el, pct: (ob+Math.min(el,TOT_EL))/(TOT_OB+TOT_EL)*100};
 }
 
-function cra(incluirCursando){
+// promedio ponderado por créditos: sirve para el CRA (todo el historial) y para el CR de un periodo
+function promedio(lista,incluirCursando){
   let s=0, w=0;
-  hist().forEach(h=>{
+  lista.forEach(h=>{
     const m=POR_COD[h.cod]; if(!m||!m.creditos||typeof h.nota!=="number") return;
     if(h.est==="A"||h.est==="R"||(incluirCursando&&h.est==="C")){ s+=h.nota*m.creditos; w+=m.creditos }
   });
   return w ? s/w : null;
 }
+const cra = incluirCursando => promedio(hist(),incluirCursando);
 
 function requisitos(m,proy=CARRERA.proy,profundo=true){
   const pct=creditos(proy).pct, r=[];
   m.fuerte.forEach(c=>r.push({tipo:"Fuerte",cod:c,ok:aprobada(c,proy)?"ok":"no"}));
   m.minimo.forEach(c=>r.push({tipo:"Mínimo",cod:c,ok:minimoOk(c,proy)?"ok":"no"}));
-  // el correquisito vale si ya está aprobado, si lo estás cursando, o si también lo podés cursar ahora
+  // el correquisito vale si ya está aprobado, si lo estás cursando, o si también lo puedes cursar ahora
   m.correq.forEach(c=>{
     const cm=materia(c);
     const ok = aprobada(c,proy) || (!proy && cursando(c)) ? "ok"
       : profundo && cm && requisitos(cm,proy,false).every(x=>x.ok!=="no") ? "medio" : "no";
     r.push({tipo:"Junto con",cod:c,ok});
   });
-  if(m.pct_min) r.push({tipo:"Avance",cod:null,txt:`${m.pct_min}% del curso (tenés ~${Math.floor(pct)}%)`,ok:pct>=m.pct_min?"ok":"no"});
+  if(m.pct_min) r.push({tipo:"Avance",cod:null,txt:`${m.pct_min}% del curso (tienes ~${Math.floor(pct)}%)`,ok:pct>=m.pct_min?"ok":"no"});
   return r;
 }
 const puedeCursar = (m,proy=CARRERA.proy) => !aprobada(m.cod,proy) && requisitos(m,proy).every(r=>r.ok!=="no");
@@ -103,6 +105,8 @@ function carreraUI(){
     </article>`;
 
   const curso=hist().filter(h=>h.est==="C");
+  const semAbierto=semestreAbierto();
+  $("bCerrar").hidden=!semAbierto; $("bCerrar").textContent=`Cerrar ${semAbierto}`;
   $("enCurso").innerHTML = curso.length ? curso.map(h=>{
     const falta=60-h.nota;
     const meta = falta>0 ? `te faltan ${fmtN(falta)} para 60` : "ya pasa de 60";
@@ -110,13 +114,13 @@ function carreraUI(){
     return `<button class="fila-m" data-mat="${h.cod}" style="--c:${notaColor(h.nota)}">
       <span class="n"><b>${E(nombre(h.cod))}</b><small>${E(txt)}</small></span>
       <span class="tag num">${h.nota}</span></button>`}).join("")
-    : '<p class="nada">No tenés materias marcadas como cursando.</p>';
+    : '<p class="nada">No tienes materias marcadas como cursando.</p>';
 
   const proy=CARRERA.proy;
   $("proyNo").setAttribute("aria-pressed",!proy); $("proySi").setAttribute("aria-pressed",proy);
   $("proyTxt").textContent = proy
-    ? "Suponiendo que aprobás todo lo que estás cursando. Sirve para planear la matrícula del próximo semestre."
-    : "Con lo que ya tenés aprobado hoy. Las que estás cursando no aparecen.";
+    ? "Suponiendo que apruebas todo lo que estás cursando. Sirve para planear la matrícula del próximo semestre."
+    : "Con lo que ya tienes aprobado hoy. Las que estás cursando no aparecen.";
   const disp=OBLIG.filter(m=>puedeCursar(m,proy) && !(!proy && cursando(m.cod)))
     .sort((a,b)=>a.modulo-b.modulo);
   const elec=MAT.filter(m=>m.tipo==="electiva"&&puedeCursar(m,proy)).length;
@@ -132,7 +136,7 @@ function carreraUI(){
     .map(m=>({m,n:descendientes(m.cod).size})).filter(x=>x.n>0)
     .sort((a,b)=>b.n-a.n||a.m.modulo-b.m.modulo).slice(0,5);
   $("llaves").innerHTML=llaves.map(({m,n})=>`<button class="fila-m" data-mat="${m.cod}" style="--c:var(--magenta)">
-    <span class="n"><b>${E(m.nombre)}</b><small>${estadoDe(m)==="bloqueada"?"Bloqueada todavía":estadoDe(m)==="cursando"?"La estás cursando":"Ya la podés cursar"}</small></span>
+    <span class="n"><b>${E(m.nombre)}</b><small>${estadoDe(m)==="bloqueada"?"Bloqueada todavía":estadoDe(m)==="cursando"?"La estás cursando":"Ya la puedes cursar"}</small></span>
     <span class="tag">${n} materias detrás</span></button>`).join("");
 
   let mapa="";
@@ -150,9 +154,67 @@ function carreraUI(){
     const tema={A:"Control y automatización",B:"Computación",C:"Mecánica y materiales",D:"Gestión, idiomas y humanas"}[g];
     return `<details class="modulo"><summary>Subgrupo ${g} · ${tema} <span class="etq" style="display:inline">· ${ap} cr</span></summary>
       <div class="chips" style="margin-top:8px">${ms.map(chip).join("")}</div></details>`}).join("");
-  arbolUI(); otrasUI();
+  periodosUI(); arbolUI(); otrasUI();
   if(window.miniCarrera) miniCarrera();
 }
+
+/* ───────── Periodos ───────── */
+const semestres = () => [...new Set(hist().map(h=>h.sem))].filter(Boolean).sort();
+// el semestre que todavía tiene materias cursando (el más antiguo, si quedó alguno sin cerrar)
+const semestreAbierto = () => semestres().find(s=>hist().some(h=>h.sem===s&&h.est==="C"));
+const ESTADO_INT = {A:"Aprobada",R:"Reprobada",C:"Cursando",X:"Cancelada"};
+function periodosUI(){
+  const acum=[];
+  // el semestre que sigue abierto ya se ve en "Este semestre": acá solo van los cerrados
+  const bloques=semestres().flatMap(s=>{
+    const hs=hist().filter(h=>h.sem===s); acum.push(...hs);
+    if(hs.some(h=>h.est==="C")) return [];
+    const cr=promedio(hs), craAl=promedio(acum);
+    return `<details class="modulo periodo"><summary>${s}<span class="etq">CR ${fmt(cr)} · CRA ${fmt(craAl)}</span></summary>
+      <div class="lista-m">${hs.map(h=>`<button class="fila-m" data-mat="${h.cod}" style="--c:${h.est==="X"||h.nota==null?"var(--suave)":notaColor(h.nota)}">
+        <span class="n"><b>${E(nombre(h.cod))}</b><small>${ESTADO_INT[h.est]}${h.rec?" · recuperación pendiente":""}</small></span>
+        <span class="tag num">${h.est==="X"||h.nota==null?"—":h.nota}</span></button>`).join("")}</div></details>`;
+  });
+  $("periodos").innerHTML = bloques.length ? bloques.reverse().join("") : '<p class="nada">Cuando cierres tu primer semestre aparece acá.</p>';
+}
+
+/* ───────── Cerrar semestre ─────────
+   Se usa una vez por semestre: abre la misma hoja inferior que el detalle de una materia. */
+function abrirCierre(){
+  const sem=semestreAbierto(); if(!sem) return;
+  const filas=hist().map((h,i)=>({...h,i})).filter(h=>h.sem===sem&&h.est==="C");
+  const propuesto=h=>h.rec||h.pendiente||h.nota==null?"C":h.nota>=60?"A":"R";
+  $("hojaC").innerHTML=`
+    <button class="ic" style="position:absolute;top:10px;right:10px" onclick="this.closest('dialog').close()" aria-label="Cerrar">${ico("x")}</button>
+    <h3 style="padding-right:36px">Cerrar ${sem}</h3>
+    <p class="cod">Revisa la nota final de cada materia. Con 60 o más queda aprobada; con menos, reprobada. Lo que todavía no tiene nota final déjalo pendiente: sigue en "Este semestre" hasta que la cargues.</p>
+    <div class="lista-m" style="margin-top:16px">${filas.map(h=>`<div class="tf" data-ci="${h.i}">
+      <span class="tn">${E(nombre(h.cod))}${h.rec||h.pendiente?`<span class="tc" style="display:block;font-weight:500">${h.rec?"Recuperación pendiente":"Faltan notas"}</span>`:""}</span>
+      <input data-cierre="nota" type="number" inputmode="decimal" min="0" max="100" value="${h.nota??""}" aria-label="Nota final" style="width:72px">
+      <select data-cierre="est" aria-label="Resultado" style="flex:0 1 128px;min-width:0">${[["C","Pendiente"],["A","Aprobada"],["R","Reprobada"]].map(([k,t])=>`<option value="${k}"${k===propuesto(h)?" selected":""}>${t}</option>`).join("")}</select>
+    </div>`).join("")}</div>
+    <div class="botones" style="margin-top:16px"><button class="btn pri" id="bConfirmarCierre">Cerrar ${sem}</button></div>`;
+  const d=$("hoja"); d.dataset.cod=""; if(!d.open) d.showModal();
+}
+async function confirmarCierre(){
+  let ap=0, rep=0, pend=0;
+  document.querySelectorAll("#hojaC [data-ci]").forEach(f=>{
+    const h=hist()[+f.dataset.ci], v=parseFloat(f.querySelector('[data-cierre="nota"]').value), est=f.querySelector('[data-cierre="est"]').value;
+    if(!isNaN(v)) h.nota=Math.max(0,Math.min(100,v));
+    if(est==="C"){pend++;return}
+    h.est=est; delete h.rec; delete h.pendiente; est==="A"?ap++:rep++;
+  });
+  await guardar(); carreraUI(); inicio();
+  $("hojaC").innerHTML=`<h3>Listo</h3>
+    <p class="cod" style="margin-top:8px">${ap} aprobada${ap===1?"":"s"}${rep?`, ${rep} reprobada${rep===1?"":"s"}`:""}${pend?` y ${pend} pendiente${pend===1?"":"s"}`:""}. En "Puedes matricular" ya ves lo que se abrió para el próximo semestre.</p>
+    <div class="botones" style="margin-top:16px"><button class="btn sec" onclick="this.closest('dialog').close()">Ver mi carrera</button></div>`;
+}
+// al cambiar la nota, el resultado propuesto se ajusta (salvo que esté como pendiente)
+document.addEventListener("input",e=>{
+  if(e.target.dataset.cierre!=="nota") return;
+  const sel=e.target.closest("[data-ci]").querySelector('[data-cierre="est"]'), v=parseFloat(e.target.value);
+  if(sel.value!=="C"&&!isNaN(v)) sel.value=v>=60?"A":"R";
+});
 
 /* ───────── Árbol de requisitos ─────────
    Columnas = módulos. Las líneas salen del requisito y llegan a la materia.
@@ -206,12 +268,12 @@ function otrasUI(){
     $("otrasTxt").textContent="Cargando las materias de las demás carreras…";
     if(!cargandoOtras){ cargandoOtras=true; const sc=document.createElement("script");
       sc.src="datos/otras-carreras.js"; sc.onload=otrasUI;
-      sc.onerror=()=>{$("otrasTxt").textContent="No encontré el archivo de otras carreras. Generalo con herramientas/otras_carreras.py."};
+      sc.onerror=()=>{$("otrasTxt").textContent="No encontré el archivo de otras carreras. Genéralo con herramientas/otras_carreras.py."};
       document.head.appendChild(sc) }
     return;
   }
   const tomadas=hist().filter(h=>h.est!=="X"&&!POR_COD[h.cod]).map(h=>h.cod);
-  $("otrasTxt").textContent=`${window.OTRAS.length.toLocaleString("es")} materias de otros cursos de la UFLA. Podés cursar hasta 8 como optativas, máximo 2 por semestre, si cumplís sus requisitos.${tomadas.length?` Llevás ${new Set(tomadas).size} de 8.`:""}`;
+  $("otrasTxt").textContent=`${window.OTRAS.length.toLocaleString("es")} materias de otros cursos de la UFLA. Puedes cursar hasta 8 como optativas, máximo 2 por semestre, si cumples sus requisitos.${tomadas.length?` Llevas ${new Set(tomadas).size} de 8.`:""}`;
   buscarOtras();
 }
 const sinTilde = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -226,25 +288,25 @@ function buscarOtras(){
   $("otras").innerHTML = res.length ? res.map(m=>{const ok=puedeCursar(m);
     return `<button class="fila-m" data-mat="${m.cod}" style="--c:${ok?"var(--magenta)":"var(--tenue)"}">
       <span class="n"><b>${E(m.nombre)}</b><small>${m.cod} · ${m.creditos} cr · ${E(m.cursos[0].replace(/ \(.*$/,""))}${m.cursos.length>1?` y ${m.cursos.length-1} más`:""}</small></span>
-      <span class="tag">${ok?"Podés":"Requisitos"}</span></button>`}).join("")
-      + (total>30?`<p class="ayuda" style="margin-top:6px">Mostrando 30 de ${total}. Escribí algo más específico.</p>`:"")
+      <span class="tag">${ok?"Puedes":"Requisitos"}</span></button>`}).join("")
+      + (total>30?`<p class="ayuda" style="margin-top:6px">Mostrando 30 de ${total}. Escribe algo más específico.</p>`:"")
       + (!q?`<p class="ayuda" style="margin-top:6px">Sin buscar te muestro las que no piden requisitos.</p>`:"")
     : '<p class="nada">Nada con ese nombre.</p>';
 }
 let tBusca; document.addEventListener("input",e=>{ if(e.target.id==="buscaOtra"){clearTimeout(tBusca);tBusca=setTimeout(buscarOtras,150)} });
 
-/* ───────── Qué hacer con una materia que no podés cursar todavía ─────────
+/* ───────── Qué hacer con una materia que no puedes cursar todavía ─────────
    Fuentes: Res. CEPE 98/2026 (turma especial, aprovechamiento), IN PRG 15/2021 (examen de suficiencia),
    Portaria PRG 184/2015 e IN 11/2019 (no hay quiebre individual de requisitos). */
 function caminos(m){
   const ints=intentos(m.cod), reprobo=ints.some(h=>h.est==="R"), ultR=ints.filter(h=>h.est==="R").pop();
   const c=[];
   if(ultR && ultR.nota>=40 && ultR.nota<60)
-    c.push(["Turma especial (Turma-E)",`Sacaste ${ultR.nota}: entre 40 y 59, con 75% de asistencia, podés entrar a una turma especial semipresencial, que se ofrece entre semestres o junto a una turma regular.`]);
+    c.push(["Turma especial (Turma-E)",`Sacaste ${ultR.nota}: entre 40 y 59, con 75% de asistencia, puedes entrar a una turma especial semipresencial, que se ofrece entre semestres o junto a una turma regular.`]);
   else if(reprobo)
-    c.push(["Turma especial (Turma-E)","Si el departamento abre una entre semestres, podés recuperarla ahí sin esperar al próximo semestre."]);
+    c.push(["Turma especial (Turma-E)","Si el departamento abre una entre semestres, puedes recuperarla ahí sin esperar al próximo semestre."]);
   if(!reprobo)
-    c.push(["Examen de suficiencia","Si ya sabés el contenido, pedís un examen ante una banca de 3 profesores. Con 75 o más queda aprobada sin cursarla. No vale si ya la reprobaste ni se puede repetir."]);
+    c.push(["Examen de suficiencia","Si ya sabes el contenido, pides un examen ante una banca de 3 profesores. Con 75 o más queda aprobada sin cursarla. No vale si ya la reprobaste ni se puede repetir."]);
   else
     c.push(["Examen de suficiencia","No aplica: la regla lo niega si ya la reprobaste."]);
   if(!reprobo)
@@ -296,17 +358,17 @@ function abrir(cod){
   $("hojaC").innerHTML=`
     <button class="ic" style="position:absolute;top:10px;right:10px" onclick="this.closest('dialog').close()" aria-label="Cerrar">${ico("x")}</button>
     <h3 id="hojaT" style="padding-right:36px">${E(m.nombre)}</h3>
-    <p class="cod">${m.cod} · ${m.creditos} créditos · ${m.tipo==="obligatoria"?`${m.modulo}º módulo`:m.tipo==="otra"?E(m.cursos.join(" · ")):`Electiva, subgrupo ${m.subgrupo}`} · <span style="color:var(--tinta)">${{aprobada:"Aprobada",cursando:"Cursando",cursada:"Cursada (vale como mínimo)",disponible:"Podés cursarla",bloqueada:"Bloqueada"}[e]}</span></p>
-    ${ints.filter(h=>h.est==="C"&&(h.pendiente||h.rec)).map(h=>`<p class="ayuda" style="margin:12px 0 0;color:var(--limon)">${E(h.rec?"Tenés recuperación pendiente.":h.pendiente)}</p>`).join("")}
+    <p class="cod">${m.cod} · ${m.creditos} créditos · ${m.tipo==="obligatoria"?`${m.modulo}º módulo`:m.tipo==="otra"?E(m.cursos.join(" · ")):`Electiva, subgrupo ${m.subgrupo}`} · <span style="color:var(--tinta)">${{aprobada:"Aprobada",cursando:"Cursando",cursada:"Cursada (vale como mínimo)",disponible:"Puedes cursarla",bloqueada:"Bloqueada"}[e]}</span></p>
+    ${ints.filter(h=>h.est==="C"&&(h.pendiente||h.rec)).map(h=>`<p class="ayuda" style="margin:12px 0 0;color:var(--limon)">${E(h.rec?"Tienes recuperación pendiente.":h.pendiente)}</p>`).join("")}
     <p class="sub">Requisitos</p>
     <div class="req">${reqs.length?reqs.map(r=>`<div class="${r.ok}">${ico(r.ok==="ok"?"check":r.ok==="medio"?"half":"x")}
       <span style="color:var(--tinta)">${r.tipo}: ${r.cod?E(nombre(r.cod)):E(r.txt)}</span></div>`).join(""):'<div style="color:var(--suave)">Ninguno</div>'}</div>
     ${hijos.length?`<p class="sub">Desbloquea</p><p style="font-size:14px;color:var(--suave)">${hijos.map(E).join(" · ")}</p>`:""}
-    ${e!=="aprobada"?(()=>{const lib=simular(cod); return `<p class="sub">Si la aprobás</p>
+    ${e!=="aprobada"?(()=>{const lib=simular(cod); return `<p class="sub">Si la apruebas</p>
       <p style="font-size:14.5px;color:var(--suave)">${lib.length?`Se te abren <b style="color:var(--tinta)">${lib.length}</b>: ${lib.map(x=>E(x.nombre)).join(" · ")}`:"No te abre nada nuevo por sí sola: a lo que sigue le faltan otros requisitos."}</p>`})():""}
     ${e==="bloqueada"||intentos(cod).some(h=>h.est==="R")?`<p class="sub">Otros caminos</p>
       <div class="caminos">${caminos(m).map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join("")}</div>
-      <p class="ayuda" style="margin-top:10px;font-size:13px">Según el reglamento de graduación de la UFLA (Res. CEPE 98/2026) y las normas de la PRG. Confirmá plazos con la coordinación.</p>`:""}
+      <p class="ayuda" style="margin-top:10px;font-size:13px">Según el reglamento de graduación de la UFLA (Res. CEPE 98/2026) y las normas de la PRG. Confirma plazos con la coordinación.</p>`:""}
     <p class="sub">Tus intentos</p>
     <div class="lista-m">${ints.length?ints.map(h=>`<div class="tf" data-i="${h.i}">
         <span class="tn" style="font-weight:500">${E(h.sem)}</span>
@@ -323,6 +385,8 @@ function abrir(cod){
 
 document.addEventListener("click",async e=>{
   const ch=e.target.closest("[data-mat]"); if(ch){abrir(ch.dataset.mat);return}
+  if(e.target.closest("#bCerrar")){abrirCierre();return}
+  if(e.target.closest("#bConfirmarCierre")){await confirmarCierre();return}
   const nd=e.target.closest("[data-nodo]");
   if(nd){ if(foco===nd.dataset.nodo) abrir(foco); else enfocar(nd.dataset.nodo); return }
   if(e.target.closest("#arbolCaja")&&foco){enfocar(null);return}

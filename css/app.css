@@ -193,6 +193,12 @@ details[open] summary::before{content:"– "}
   box-shadow:0 0 14px var(--c);transform-origin:left;animation:llenar 900ms var(--ease-out) both}
 @keyframes llenar{from{transform:scaleX(0)}}
 .lista-m{display:grid;gap:8px}
+.cab-sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:38px 0 14px}
+.cab-sec h2{margin:0}
+.cab-sec .btn.fant{font-size:14px;padding:6px 2px}
+.periodo .lista-m{margin-top:8px}
+.periodo summary{display:flex;align-items:baseline;gap:8px}
+.periodo summary .etq{margin-left:auto;display:inline}
 .fila-m{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;
   background:var(--capa);border:1px solid var(--borde);border-radius:var(--r-md);padding:13px 14px;
   transition:transform 140ms var(--ease-out),border-color 160ms}
