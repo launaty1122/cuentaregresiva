@@ -1,7 +1,7 @@
 /* Hace que la app se pueda instalar y abra sin internet.
    Archivos propios: primero la red (para ver siempre la última versión), si no hay, la copia guardada.
    Fuentes de Google: primero la copia guardada. */
-const CACHE = "cuanto-falta-v6";
+const CACHE = "cuanto-falta-v7";
 const BASE = ["./", "index.html", "css/app.css", "js/semestre.js", "js/app.js", "js/carrera.js",
   "datos/matriz-G022-202301.js", "manifest.webmanifest", "iconos/icono-192.png", "iconos/icono-512.png"];
 

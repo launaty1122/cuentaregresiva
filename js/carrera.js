@@ -171,6 +171,7 @@ const SUBS = ["matricular","llaves","mapa","arbol","electivas","horas","periodos
 function subCarrera(id,empujar=true){
   $("carreraInicio").hidden=!!id;
   SUBS.forEach(k=>$("sv-"+k).hidden=k!==id);
+  if(id!=="arbol"&&cadenaEl){ cadenaEl=null; arbolUI() }
   if(id) window.scrollTo(0,0);
   if(empujar&&id){ try{ history.pushState({tab:"t5",sub:id},"") }catch(e){} }
 }
@@ -358,28 +359,49 @@ function ancestros(cod,vistos=new Set()){
 }
 let foco=null;
 const AN=164, AL=52, GX=46, GY=10, PAD=8;
+/* El árbol muestra las obligatorias. Al pedir la cadena de una electiva ("Ver en el árbol" en su hoja),
+   se agregan a la derecha solo las electivas de esa línea, ordenadas por nivel: primero las que piden las otras. */
+let cadenaEl=null;
+function electivasDeCadena(){
+  if(!cadenaEl) return [];
+  const enCadena=new Set([cadenaEl,...ancestros(cadenaEl),...descendientes(cadenaEl)].filter(c=>POR_COD[c]&&POR_COD[c].tipo!=="obligatoria"));
+  const nivel={}, niv=c=>nivel[c]??=1+Math.max(-1,...PADRES[c].filter(([p])=>enCadena.has(p)).map(([p])=>niv(p)));
+  enCadena.forEach(niv);
+  return [...enCadena].map(c=>({...POR_COD[c],col:"E"+nivel[c]}));
+}
 function arbolUI(){
+  const els=electivasDeCadena(), todas=[...OBLIG,...els];
   const cols={}; OBLIG.forEach(m=>(cols[m.modulo]=cols[m.modulo]||[]).push(m));
+  els.forEach(m=>(cols[m.col]=cols[m.col]||[]).push(m));
+  const orden=Object.keys(cols).sort((a,b)=>(a[0]==="E")-(b[0]==="E") || (parseInt(a.replace("E",""))-parseInt(b.replace("E",""))));
   const pos={}; let alto=0;
-  Object.keys(cols).sort((a,b)=>a-b).forEach((k,ci)=>{
+  orden.forEach((k,ci)=>{
     // dentro de cada columna, primero las que tienen requisitos arriba, para que las líneas se crucen menos
     cols[k].sort((a,b)=>(PADRES[a.cod].length?0:1)-(PADRES[b.cod].length?0:1)).forEach((m,ri)=>{
       pos[m.cod]={x:PAD+ci*(AN+GX), y:PAD+28+ri*(AL+GY)}; alto=Math.max(alto,pos[m.cod].y+AL+PAD);
     });
   });
-  const ncols=Object.keys(cols).length, ancho=PAD*2+ncols*AN+(ncols-1)*GX;
+  const ncols=orden.length, ancho=PAD*2+ncols*AN+(ncols-1)*GX;
   let lineas="";
-  OBLIG.forEach(m=>PADRES[m.cod].forEach(([c,t])=>{
+  todas.forEach(m=>PADRES[m.cod].forEach(([c,t])=>{
     const a=pos[c], b=pos[m.cod]; if(!a||!b) return;
     const x1=a.x+AN, y1=a.y+AL/2, x2=b.x, y2=b.y+AL/2, dx=Math.max(24,(x2-x1)/2);
     lineas+=`<path data-de="${c}" data-a="${m.cod}" class="ln ${t}" d="M${x1} ${y1}C${x1+dx} ${y1} ${x2-dx} ${y2} ${x2} ${y2}"/>`;
   }));
-  const cab=Object.keys(cols).sort((a,b)=>a-b).map((k,ci)=>`<span class="col" style="left:${PAD+ci*(AN+GX)}px">${k}º módulo</span>`).join("");
-  const nodos=OBLIG.map(m=>{const p=pos[m.cod], e=estadoDe(m);
+  const cab=orden.map((k,ci)=>`<span class="col" style="left:${PAD+ci*(AN+GX)}px">${k[0]==="E"?"Electivas":k+"º módulo"}</span>`).join("");
+  $("arbolNota").hidden=!cadenaEl;
+  if(cadenaEl) $("arbolNota").innerHTML=`Con la cadena de <b>${E(nombre(cadenaEl))}</b>. Las electivas de esa línea están en las columnas del final.`;
+  const nodos=todas.map(m=>{const p=pos[m.cod], e=estadoDe(m);
     return `<button class="nodo ${e}" data-nodo="${m.cod}" style="left:${p.x}px;top:${p.y}px;width:${AN}px;height:${AL}px">${ico(ICONO_EST[e])}<span>${E(m.nombre)}</span></button>`}).join("");
   $("arbol").style.cssText=`width:${ancho}px;height:${alto}px`;
   $("arbol").innerHTML=`${cab}<svg width="${ancho}" height="${alto}" aria-hidden="true">${lineas}</svg>${nodos}`;
   enfocar(foco);
+}
+function verEnArbol(cod){
+  cadenaEl = POR_COD[cod]?.tipo==="obligatoria" ? null : cod;
+  if($("sv-arbol").hidden) subCarrera("arbol");
+  arbolUI(); enfocar(cod);
+  document.querySelector(`#arbol [data-nodo="${cod}"]`)?.scrollIntoView({block:"center",inline:"center"});
 }
 function enfocar(cod){
   foco=cod; const caja=$("arbol");
@@ -525,6 +547,7 @@ function abrir(cod){
     <div class="req">${reqs.length?reqs.map(r=>`<div class="${r.ok}">${ico(r.ok==="ok"?"check":r.ok==="medio"?"half":"x")}
       <span style="color:var(--tinta)">${r.tipo}: ${r.cod?E(nombre(r.cod)):E(r.txt)}</span></div>`).join(""):'<div style="color:var(--suave)">Ninguno</div>'}</div>
     ${hijos.length?`<p class="sub">Desbloquea</p><p style="font-size:14px;color:var(--suave)">${hijos.map(E).join(" · ")}</p>`:""}
+    ${POR_COD[cod]&&(reqs.length||hijos.length)?`<button class="btn fant" data-arbol="${cod}" style="margin-top:6px">${ico("arbol",'style="width:16px;height:16px"')} Ver su cadena en el árbol</button>`:""}
     ${e!=="aprobada"?(()=>{const lib=simular(cod); return `<p class="sub">Si la apruebas</p>
       <p style="font-size:14.5px;color:var(--suave)">${lib.length?`Se te abren <b style="color:var(--tinta)">${lib.length}</b>: ${lib.map(x=>E(x.nombre)).join(" · ")}`:"No te abre nada nuevo por sí sola: a lo que sigue le faltan otros requisitos."}</p>`})():""}
     ${e==="bloqueada"||intentos(cod).some(h=>h.est==="R")?`<p class="sub">Otros caminos</p>
@@ -547,6 +570,8 @@ function abrir(cod){
 
 document.addEventListener("click",async e=>{
   const ch=e.target.closest("[data-mat]"); if(ch){abrir(ch.dataset.mat);return}
+  const ba=e.target.closest("[data-arbol]");
+  if(ba){ const dl=ba.closest("dialog"); if(dl) dl.close(); if($("p5").hidden) irA("t5",false); verEnArbol(ba.dataset.arbol); return }
   const sb=e.target.closest("[data-sub]"); if(sb){
     // desde la hoja de una materia (que puede abrirse en otra pestaña): cerrarla y pasar a Carrera
     const dl=sb.closest("dialog"); if(dl){dl.close(); if($("p5").hidden) irA("t5",false)}
