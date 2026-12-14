@@ -102,6 +102,7 @@ function carreraUI(){
       ${barra("Curso",c.pct,100,"%","#FF00FF","#8338EC")}
       ${barra("Obligatorias",c.ob,TOT_OB,"cr","#06FFA5","#39FF14")}
       ${barra("Electivas",c.el,TOT_EL,"cr","#00FFFF","#0034FF")}
+      ${barra("Extensión",horasDe("ext").tengo,REQ_H.ext,"h","#C6FF33","#06FFA5")}
     </article>`;
 
   const curso=hist().filter(h=>h.est==="C");
@@ -159,14 +160,14 @@ function carreraUI(){
     const tema={A:"Control y automatización",B:"Computación",C:"Mecánica y materiales",D:"Gestión, idiomas y humanas"}[g];
     return `<details class="modulo"><summary>Subgrupo ${g} · ${tema} <span class="etq" style="display:inline">· ${ap} cr</span></summary>
       <div class="chips" style="margin-top:8px">${ms.map(chip).join("")}</div></details>`}).join("");
-  periodosUI(); arbolUI(); otrasUI(); atajosUI();
+  periodosUI(); horasUI(); arbolUI(); otrasUI(); atajosUI();
   if(window.miniCarrera) miniCarrera();
 }
 
 /* ───────── Panel y subsecciones ─────────
    El panel muestra lo general; cada tarjeta de "Explorar" abre una subsección dentro de la misma pestaña.
    El botón atrás del celular vuelve al panel. */
-const SUBS = ["matricular","llaves","mapa","arbol","electivas","periodos","guia"];
+const SUBS = ["matricular","llaves","mapa","arbol","electivas","horas","periodos","guia"];
 function subCarrera(id,empujar=true){
   $("carreraInicio").hidden=!!id;
   SUBS.forEach(k=>$("sv-"+k).hidden=k!==id);
@@ -184,9 +185,10 @@ function atajosUI(){
     ["mapa","mapa","Mapa de la matriz",`${ap} de ${OBLIG.length} aprobadas`,"#06FFA5","#0034FF"],
     ["arbol","arbol","Árbol de requisitos","Qué abre cada materia","#00FFFF","#8338EC"],
     ["electivas","capas","Electivas",`${c.el} de ${TOT_EL} cr · y de otras carreras`,"#FF0080","#8338EC"],
-    ["periodos","reloj","Periodos",cerrados?`${cerrados} semestre${cerrados===1?"":"s"} cerrado${cerrados===1?"":"s"}`:"Ninguno cerrado aún","#0034FF","#00FFFF"],
-    // de consulta ocasional: va al final, a lo ancho y más baja
-    ["guia","libro","Requisitos y opciones","Tipos de requisito, Turma-E, suficiencia, quiebre…","#8338EC","#FF0080","ancho"]];
+    ["horas","estrella","Extensión",`${horasDe("ext").tengo} de ${REQ_H.ext} h · y complementarias`,"#C6FF33","#06FFA5"],
+    // de uso ocasional: van al final, a lo ancho y más bajas
+    ["periodos","reloj","Periodos",cerrados?`${cerrados} semestre${cerrados===1?"":"s"} cerrado${cerrados===1?"":"s"}`:"Ninguno cerrado aún","#0034FF","#00FFFF","ancho"],
+    ["guia","libro","Requisitos y opciones","Requisitos, Turma-E, suficiencia, homologar…","#8338EC","#FF0080","ancho"]];
   $("atajos").innerHTML=T.map(([id,ic,t,d,c1,c2,cl=""])=>`<button class="card atajo ${cl}" data-sub="${id}" style="--c:${c1};--c2:${c2}">
     <span class="ic-vidrio">${ico(ic)}</span><span class="txt"><span class="t">${t}</span><span class="d">${E(d)}</span></span><span class="flecha">${ico("chev")}</span></button>`).join("");
   document.querySelectorAll("[data-volver]").forEach(b=>b.innerHTML=ico("atras"));
@@ -195,6 +197,55 @@ function textoModulos(){
   const ds=[...document.querySelectorAll("#mapa .mod:not([hidden])")];
   $("bModulos").textContent = ds.length&&ds.every(d=>d.open) ? "Cerrar todos" : "Abrir todos";
 }
+
+/* ───────── Extensión y complementarias ─────────
+   La matriz pide horas de extensión y de actividades complementarias aparte de las materias.
+   Cuentan las que tienen certificado o ya validó el colegiado; las que esperan certificado se muestran aparte. */
+const REQ_H = {ext:window.MATRIZ.cargas_horarias.extension, comp:window.MATRIZ.cargas_horarias.complementarias};
+const TIPO_H = {ext:"Extensión", comp:"Complementaria"};
+const EST_H = {falta:["Esperando certificado","var(--limon)"], cert:["Con certificado","var(--cian)"], valida:["Validada por el curso","var(--menta)"]};
+const horas = () => CARRERA.horas ||= [];
+function horasDe(t){
+  const ls=horas().filter(a=>a.tipo===t), suma=f=>ls.filter(f).reduce((s,a)=>s+(+a.h||0),0);
+  return {tengo:suma(a=>a.est!=="falta"), validas:suma(a=>a.est==="valida"), esperan:suma(a=>a.est==="falta")};
+}
+function horasUI(){
+  $("horasRes").innerHTML=["ext","comp"].map(t=>{const d=horasDe(t);
+    return `<div>${barra(t==="ext"?"Extensión":"Complementarias",d.tengo,REQ_H[t],"h",...(t==="ext"?["#C6FF33","#06FFA5"]:["#FF00FF","#8338EC"]))}
+      <p class="ayuda" style="margin:6px 0 0;font-size:13px">${d.tengo?`${d.validas} h ya validadas`:"Sin horas con certificado todavía"}${d.esperan?` · ${d.esperan} h esperando certificado`:""}</p></div>`}).join("");
+  $("bHora").innerHTML=`${ico("mas",'style="width:16px;height:16px"')} Agregar`;
+  const ls=[...horas()].sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||""));
+  $("horasLista").innerHTML = ls.length ? ls.map(a=>{const [et,col]=EST_H[a.est]||EST_H.falta;
+    return `<button class="fila-m" data-hora="${a.id}" style="--c:${col}">
+      <span class="n"><b>${E(a.nombre)}</b><small>${TIPO_H[a.tipo]} · <span style="color:${col}">${et}</span>${a.fecha?` · ${E(mesTxt(a.fecha))}`:""}</small></span>
+      <span class="tag num">${fmtN(+a.h||0)}<small style="font:600 13px var(--sans);margin-left:2px">h</small></span></button>`}).join("")
+    : '<p class="nada">Todavía no anotaste actividades. Agrega proyectos, eventos o cursos con sus horas.</p>';
+}
+const mesTxt = f => { const [y,m]=f.split("-"); return m?`${["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][+m-1]} ${y}`:f };
+function abrirHora(id){
+  const a=horas().find(x=>x.id===id) || {id:null,nombre:"",tipo:"ext",h:"",est:"falta",fecha:""};
+  $("hojaC").innerHTML=`
+    <button class="ic" style="position:absolute;top:10px;right:10px" onclick="this.closest('dialog').close()" aria-label="Cerrar">${ico("x")}</button>
+    <h3 style="padding-right:36px">${a.id?"Editar actividad":"Nueva actividad"}</h3>
+    <form class="man" id="fHora" data-id="${a.id||""}" style="max-width:none">
+      <div><label for="hNom">Qué hiciste</label><input id="hNom" required value="${E(a.nombre)}" placeholder="Proyecto, evento, curso, monitoría…"></div>
+      <div><label>Cuenta como</label><div class="seg" id="hTipo" style="margin:0">${Object.entries(TIPO_H).map(([k,t])=>`<button type="button" data-t="${k}" aria-pressed="${a.tipo===k}">${t}</button>`).join("")}</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:12px">
+        <div><label for="hH">Horas</label><input id="hH" type="number" inputmode="decimal" min="0" step="0.5" required value="${a.h}"></div>
+        <div><label for="hF">Cuándo</label><input id="hF" type="month" value="${a.fecha||""}"></div></div>
+      <div><label for="hEst">Certificado</label><select id="hEst">${Object.entries(EST_H).map(([k,[t]])=>`<option value="${k}"${a.est===k?" selected":""}>${t}</option>`).join("")}</select></div>
+      <div class="botones" style="margin-top:4px"><button class="btn pri" type="submit">Guardar</button>${a.id?'<button class="btn sec" type="button" id="bBorrarHora">Borrar</button>':""}</div>
+    </form>`;
+  const d=$("hoja"); d.dataset.cod=""; if(!d.open) d.showModal();
+}
+$("hoja").addEventListener("submit",async e=>{
+  if(e.target.id!=="fHora") return; e.preventDefault();
+  const f=e.target, id=f.dataset.id, a=id?horas().find(x=>x.id===id):{id:"h"+Date.now().toString(36)};
+  Object.assign(a,{nombre:$("hNom").value.trim(), tipo:f.querySelector('#hTipo [aria-pressed="true"]').dataset.t,
+    h:Math.max(0,parseFloat($("hH").value)||0), fecha:$("hF").value, est:$("hEst").value});
+  if(!id) horas().push(a);
+  await guardar(); carreraUI(); $("hoja").close();
+});
 
 /* ───────── Faltas ─────────
    En la UFLA reprobás por faltas con menos de 75% de asistencia. Las faltas se cuentan por hora-aula,
@@ -510,6 +561,13 @@ document.addEventListener("click",async e=>{
   if(bf){const h=hist()[+bf.closest("[data-i]").dataset.i]; h.faltas=Math.max(0,(h.faltas||0)+(+bf.dataset.falta));
     await guardar(); carreraUI(); abrir(h.cod); return}
   if(e.target.closest("#bCerrar")){abrirCierre();return}
+  if(e.target.closest("#bHora")){abrirHora(null);return}
+  const fh=e.target.closest("[data-hora]"); if(fh){abrirHora(fh.dataset.hora);return}
+  const ht=e.target.closest("#hTipo button");
+  if(ht){document.querySelectorAll("#hTipo button").forEach(b=>b.setAttribute("aria-pressed",b===ht));return}
+  if(e.target.closest("#bBorrarHora")){const id=$("fHora").dataset.id;
+    if(!await pregunta("¿Borrar esta actividad?","Borrar"))return;
+    CARRERA.horas=horas().filter(x=>x.id!==id); await guardar(); carreraUI(); $("hoja").close(); return}
   if(e.target.closest("#bConfirmarCierre")){await confirmarCierre();return}
   const nd=e.target.closest("[data-nodo]");
   if(nd){ if(foco===nd.dataset.nodo) abrir(foco); else enfocar(nd.dataset.nodo); return }

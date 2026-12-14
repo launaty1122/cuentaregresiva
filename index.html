@@ -165,6 +165,23 @@
     <div id="periodos"></div>
   </div>
 
+  <div class="subvista" id="sv-horas" hidden>
+    <div class="sv-cab"><button class="ic" data-volver aria-label="Volver a Mi carrera"></button><h1>Extensión y complementarias</h1></div>
+    <p class="ayuda">Horas que pide tu matriz además de las materias. Anota cada actividad y en qué va su certificado: así sabes cuánto tienes y qué falta reclamar.</p>
+    <article class="card barras" id="horasRes"></article>
+    <div class="cab-sec"><h2>Actividades</h2><button class="btn fant" id="bHora"></button></div>
+    <div class="lista-m" id="horasLista"></div>
+    <details class="modulo" style="margin-top:22px">
+      <summary>¿Dónde veo mis horas oficiales?</summary>
+      <div class="caminos" style="margin-top:10px">
+        <div><b>Certificados en el SIG</b><p>Las actividades de extensión de la UFLA (proyectos, programas, cursos y eventos) se registran en el SIG por la PROEEC. Al terminar tu participación, el coordinador del proyecto informa tus horas y pide el certificado, que sale por el SIG.</p></div>
+        <div><b>La coordinación del curso las valida</b><p>Quien decide qué horas cuentan para tu carrera es el colegiado del curso. Junta tus certificados y pregunta en la coordinación cómo entregarlos y cuántas te tienen validadas; ahí está el número oficial.</p></div>
+        <div><b>Si te falta un certificado</b><p>Pídeselo al coordinador del proyecto o evento. Sin certificado las horas no se pueden validar.</p></div>
+        <div><b>Actividades fuera de la UFLA</b><p>La extensión hecha en otra institución cuenta solo si el colegiado la aprueba. Las mismas horas no pueden contar a la vez como extensión, como complementaria o como estágio.</p></div>
+      </div>
+    </details>
+  </div>
+
   <div class="subvista" id="sv-guia" hidden>
     <div class="sv-cab"><button class="ic" data-volver aria-label="Volver a Mi carrera"></button><h1>Requisitos y opciones</h1></div>
     <p class="ayuda">Lo que piden las materias antes de cursarlas y qué puedes hacer si algo te frena.</p>
@@ -181,10 +198,19 @@
     <div class="caminos">
       <div><b>Turma especial (Turma-E)</b><p>Si reprobaste con nota entre 40 y 59 y al menos 75% de asistencia, puedes rehacerla en una turma semipresencial, entre semestres o junto a una turma regular. Así no esperas un semestre entero para seguir.</p></div>
       <div><b>Examen de suficiencia</b><p>Si ya dominas el contenido, pides un examen ante una banca de 3 profesores. Con 75 o más queda aprobada sin cursarla. No vale si ya la reprobaste, y no se puede repetir.</p></div>
-      <div><b>Aprovechamiento de estudios</b><p>Si cursaste algo equivalente en otro curso o universidad (75% de la carga y del contenido), el colegiado puede darla por cursada. No vale para materias que ya reprobaste.</p></div>
+      <div><b>Aprovechamiento de estudios</b><p>Si cursaste algo equivalente en otro curso o universidad (75% de la carga y del contenido), el colegiado puede darla por cursada. Los detalles están en "Homologar" más abajo.</p></div>
       <div><b>Equivalencia con otra carrera</b><p>Si otra carrera ofrece una materia equivalente en un horario que te sirve, el colegiado puede aceptarla. Pregunta a la coordinación antes de matricularte.</p></div>
       <div><b>Pedir un cambio en la matriz <span class="pill">Para todos</span></b><p>Puedes pedirle al colegiado del curso que cambie un requisito, por ejemplo de fuerte a correquisito. Si lo aprueba, cambia la matriz para todo el curso, no solo para ti.</p></div>
       <div class="no"><b>Quiebre de requisito <span class="pill">No existe</span></b><p>Era pedir que te dejaran saltarte un requisito solo a ti, por ejemplo cursar una materia junto con la que la habilita. Ya no se puede: la PRG no acepta esos pedidos y el colegiado no cambia requisitos para casos individuales.</p></div>
+    </div>
+
+    <h2>Homologar y sumar horas</h2>
+    <div class="caminos">
+      <div><b>Qué se puede homologar</b><p>Materias de grado universitario que aprobaste, en otra carrera de la UFLA o en otra universidad reconocida por el MEC. Tienen que coincidir al menos 75% en carga horaria y contenido, y se pueden juntar varias para completar una. Lo pides al colegiado con tu histórico y la ementa de lo que cursaste. En la UFLA se llama aproveitamento de estudos.</p></div>
+      <div class="no"><b>Qué no se homologa <span class="pill">No</span></b><p>El TCC, las actividades de extensión, las materias que ya reprobaste y los cursos libres (online, de idiomas o técnicos): esos no reemplazan una materia.</p></div>
+      <div><b>Si la vas a cursar afuera</b><p>Estando ya en la UFLA, pide permiso al colegiado antes de cursar una materia en otra institución. Si no, te pueden rechazar la homologación.</p></div>
+      <div><b>Cursos, eventos y proyectos</b><p>No reemplazan materias, pero suman horas: tu matriz pide 84 h de actividades complementarias y 390 h de extensión. Las mismas horas no cuentan dos veces. Qué vale y cuántas horas da cada cosa lo fija el reglamento de tu curso: pídelo en la coordinación.</p>
+        <button class="btn fant" data-sub="horas" style="margin-top:4px">Ver mis horas</button></div>
     </div>
 
     <h2>Otras reglas que conviene tener presentes</h2>
@@ -194,7 +220,7 @@
       <div><b>CRA</b><p>El promedio de todas tus notas, pesado por los créditos de cada materia.</p></div>
       <div><b>Materias de otras carreras</b><p>Hasta 8 en toda la carrera y máximo 2 por semestre, con sus requisitos cumplidos.</p></div>
     </div>
-    <p class="ayuda" style="margin-top:12px;font-size:13px">Según el reglamento de graduación de la UFLA (Res. CEPE 98/2026), la IN PRG 15/2021, la Portaria PRG 184/2015 y la IN 11/2019. Para un caso puntual, confírmalo con la coordinación o la DRCA.</p>
+    <p class="ayuda" style="margin-top:12px;font-size:13px">Según el reglamento de graduación de la UFLA (Res. CEPE 98/2026), la IN PRG 15/2021, las IN PRG 10/2021 y 11/2019, la Portaria PRG 184/2015 y la Res. CEPE 15/2022. Para un caso puntual, confírmalo con la coordinación o la DRCA.</p>
   </div>
 </section>
 
