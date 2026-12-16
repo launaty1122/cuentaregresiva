@@ -420,6 +420,7 @@ async function guardar(){
   let ok=false;
   try{localStorage.setItem(CLAVE,txt);ok=true}catch(e){}
   try{if(window.storage){await window.storage.set(CLAVE,txt);ok=true}}catch(e){}
+  window.avisosSync?.();
   return ok}
 function aplicar(d){
   if(!d)return;
@@ -450,4 +451,5 @@ window.addEventListener("DOMContentLoaded",async()=>{
   if(window.iniciarCarrera) iniciarCarrera();
   $("mt").innerHTML=opcionesTipo();
   pintar();
+  window.avisosSync?.();
 });
