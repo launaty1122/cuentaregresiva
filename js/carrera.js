@@ -515,8 +515,12 @@ function bloqueSemestre(cod){
   const resumen = !ac.repartido ? "Pon lo que vas sacando y la app suma."
     : necesita<=0 ? `Llevas ${fmtN(ac.obtenido)} de ${fmtN(ac.repartido)}: ya pasas de 60.`
     : `Llevas ${fmtN(ac.obtenido)} de ${fmtN(ac.repartido)}. Necesitas ${fmtN(necesita)} de los ${fmtN(quedan)} que quedan.`;
+  const suma=Math.min(100,Math.round(ac.obtenido*100)/100);
+  const usar = ac.repartido && h.nota!==suma
+    ? `<div class="usar-nota"><p>${h.nota==null?"El intento todavía no tiene nota.":`La nota del intento es <b>${fmtN(h.nota)}</b>.`} Tus evaluaciones suman <b>${fmtN(suma)}</b>.</p>
+       <button class="btn pri" data-usar="${hi}">Usar ${fmtN(suma)} como nota del intento</button></div>` : "";
   return `<p class="sub">Notas de este semestre</p>
-    <p class="ayuda" style="margin-bottom:8px">${resumen}</p>
+    <p class="ayuda" style="margin-bottom:8px">${resumen}</p>${usar}
     <div class="lista-m">${ev.length?ev.map(v=>`<div class="tf ev" data-ev="${v.id}">
       <span class="tn">${E(v.n.replace(/\s*—\s*\d+(?:[.,]\d+)?\s*(%|pts?|puntos).*$/i,""))}<span class="tc" style="display:block;font-weight:500">${fx(v.f)}</span></span>
       <input data-nota="s" type="number" inputmode="decimal" min="0" value="${v.saco??""}" placeholder="—" aria-label="Lo que sacaste en ${E(v.n)}">
@@ -604,6 +608,10 @@ document.addEventListener("click",async e=>{
   if(nb){const y=new Date().getFullYear(), s=new Date().getMonth()<6?1:2;
     hist().push({cod:nb.dataset.nuevo,sem:`${y}/${s}`,nota:null,est:"C"});
     await guardar(); carreraUI(); abrir(nb.dataset.nuevo); return}
+  const us=e.target.closest("[data-usar]");
+  if(us){const h=hist()[+us.dataset.usar], ac=acumulado(h.cod);
+    h.nota=Math.min(100,Math.round(ac.obtenido*100)/100); delete h.pendiente;
+    await guardar(); carreraUI(); inicio(); abrir(h.cod); return}
   const bb=e.target.closest("[data-borrar]");
   if(bb){const cod=$("hoja").dataset.cod;
     if(!await pregunta("¿Borrar este intento?","Borrar"))return;

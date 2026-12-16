@@ -366,6 +366,9 @@ input[type=color]{width:40px;height:40px;padding:3px;border-radius:12px;cursor:p
 .tf .tn,.gf .gn{flex:1;font:700 15px var(--sans)}
 .tf .tc,.gf .gc{font-size:13.5px;color:var(--suave)}
 /* evaluación: lo que sacaste "de" lo que vale */
+.usar-nota{background:var(--capa);border:1px solid var(--borde);border-radius:16px;padding:12px 14px;margin:0 0 10px}
+.usar-nota p{margin:0 0 10px;font-size:14px;color:var(--suave)}
+.usar-nota b{color:var(--tinta)}
 .tf.ev{gap:8px}
 .tf.ev .tn{font-size:14.5px;min-width:0}
 .tf.ev input{width:62px;padding:9px 8px;text-align:center}
